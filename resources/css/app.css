@@ -31,12 +31,20 @@
     --color-light-secondary: #006877;
     --color-light-secondary-container: #D4F7FF;
     --color-light-on-secondary-container: #00363E;
+    --color-light-outline: #64748B;
+    --color-light-error: #BA1A1A;
+    --color-light-error-container: #FFDAD6;
+    --color-light-on-error-container: #93000A;
     --color-success: #15803D;
     --color-success-container: #DCFCE7;
+    --color-on-success-container: #14532D;
     --color-info: #0369A1;
     --color-info-container: #E0F2FE;
+    --color-on-info-container: #0C4A6E;
     --color-warning: #B45309;
+    --color-on-warning: #FFFFFF;
     --color-warning-container: #FEF3C7;
+    --color-on-warning-container: #78350F;
 
     --spacing-gutter-xs: 4px;
     --spacing-gutter-sm: 8px;
