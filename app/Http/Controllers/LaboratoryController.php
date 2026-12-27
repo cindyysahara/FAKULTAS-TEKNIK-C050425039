@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\LaboratoryIndexRequest;
+use App\Support\PaginatorFactory;
 use App\Support\SampleLabData;
 use Illuminate\Contracts\View\View;
-use Illuminate\Pagination\LengthAwarePaginator;
 
 class LaboratoryController extends Controller
 {
@@ -31,15 +31,12 @@ class LaboratoryController extends Controller
             }
         ));
 
-        $page = max(1, (int) $request->validated('page', 1));
-        $paginator = new LengthAwarePaginator(
-            array_slice($labs, ($page - 1) * self::PER_PAGE, self::PER_PAGE),
-            count($labs),
+        $paginator = PaginatorFactory::make(
+            $labs,
             self::PER_PAGE,
-            $page,
-            ['path' => route('laboratorium.index')]
+            (int) $request->validated('page', 1),
+            route('laboratorium.index')
         );
-        $paginator->withQueryString();
 
         return view('laboratorium.index', [
             'paginator' => $paginator,

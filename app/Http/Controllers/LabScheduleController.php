@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\LabScheduleIndexRequest;
+use App\Support\PaginatorFactory;
 use App\Support\SampleLabData;
 use Illuminate\Contracts\View\View;
-use Illuminate\Pagination\LengthAwarePaginator;
 
 class LabScheduleController extends Controller
 {
@@ -31,15 +31,12 @@ class LabScheduleController extends Controller
             }
         ));
 
-        $page = max(1, (int) $request->validated('page', 1));
-        $paginator = new LengthAwarePaginator(
-            array_slice($schedules, ($page - 1) * self::PER_PAGE, self::PER_PAGE),
-            count($schedules),
+        $paginator = PaginatorFactory::make(
+            $schedules,
             self::PER_PAGE,
-            $page,
-            ['path' => route('jadwal-lab.index')]
+            (int) $request->validated('page', 1),
+            route('jadwal-lab.index')
         );
-        $paginator->withQueryString();
 
         return view('jadwal-lab.index', [
             'paginator' => $paginator,

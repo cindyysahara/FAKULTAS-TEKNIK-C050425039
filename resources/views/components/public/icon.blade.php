@@ -30,6 +30,11 @@
         'memory' => '<rect x="5" y="5" width="14" height="14" rx="2" /><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" />',
         'monitor-heart' => '<rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4M7 10h2l1.5-2 2 4 1.5-2h3" />',
         'wifi' => '<path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0" /><circle cx="12" cy="19" r="1" />',
+        'terminal' => '<rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3m5 0h5" />',
+        'bolt' => '<path d="M13 2 4 14h7l-1 8 10-12h-7l0-8Z" />',
+        'foundation' => '<path d="M3 20h18M4 20V9l8-5 8 5v11" /><path d="M9 20v-6h6v6" />',
+        'factory' => '<path d="M3 20V10l5 3V10l5 3V7l8 4v9H3Z" /><path d="M7 17h2m4 0h2" />',
+        'person' => '<circle cx="12" cy="8" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" />',
     ];
 @endphp
 
