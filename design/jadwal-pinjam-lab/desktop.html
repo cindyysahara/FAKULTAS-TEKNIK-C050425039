@@ -1,0 +1,472 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal Pinjam Lab — Fakultas Teknik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ca2fffbcf88d69ce===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-gelap': '#0B1426',
+        'putih-kebiruan': '#E8F0FE',
+        'cyan-terang': '#22D3EE',
+        'on-cyan-terang': '#0B1426',
+        'kuning': '#FACC15',
+        'on-kuning': '#0B1426',
+        'latar': '#F8FAFC',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0B1426',
+        'light-on-primary': '#E8F0FE',
+        'light-primary-container': '#131B2E',
+        'light-on-primary-container': '#E8F0FE',
+        'light-secondary': '#006877',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D4F7FF',
+        'light-on-secondary-container': '#00363E',
+        'light-tertiary': '#735C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFF0CA',
+        'light-on-tertiary-container': '#3C2F00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0B1426',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0B1426',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0B1426',
+        'light-inverse-on-surface': '#E8F0FE',
+        'light-inverse-primary': '#22D3EE',
+        'light-shadow': '#0B1426',
+        'light-scrim': '#0B1426',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-latar text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navbar (Shell Parity) -->
+    <header class="bg-navy-gelap text-putih-kebiruan border-b border-light-primary-container sticky top-0 z-30">
+      <div class="max-w-[1280px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="#beranda" class="flex items-center gap-gutter-sm shrink-0">
+          <div class="w-9 h-9 rounded bg-cyan-terang text-on-cyan-terang flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">engineering</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-sm text-putih-kebiruan leading-tight" data-design-text-token="title-sm">Fakultas Teknik</span>
+            <span class="font-body text-body-sm text-cyan-terang leading-tight" data-design-text-token="body-sm">Portal Akademik</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="flex items-center gap-5">
+          <a href="#beranda" class="font-label text-label-lg text-putih-kebiruan hover:text-cyan-terang transition-colors duration-state-change py-1" data-design-text-token="label-lg">Beranda</a>
+          <a href="#profil" class="font-label text-label-lg text-putih-kebiruan hover:text-cyan-terang transition-colors duration-state-change py-1" data-design-text-token="label-lg">Profil</a>
+          <a href="#program-studi" class="font-label text-label-lg text-putih-kebiruan hover:text-cyan-terang transition-colors duration-state-change py-1" data-design-text-token="label-lg">Program Studi</a>
+          <a href="#laboratorium" class="font-label text-label-lg text-putih-kebiruan hover:text-cyan-terang transition-colors duration-state-change py-1" data-design-text-token="label-lg">Laboratorium</a>
+          <a href="#jadwal-lab" aria-current="page" class="font-label text-label-lg text-cyan-terang border-b-2 border-cyan-terang py-1" data-design-text-token="label-lg">Jadwal Lab</a>
+          <a href="#berita" class="font-label text-label-lg text-putih-kebiruan hover:text-cyan-terang transition-colors duration-state-change py-1" data-design-text-token="label-lg">Berita</a>
+          <a href="#pengumuman" class="font-label text-label-lg text-putih-kebiruan hover:text-cyan-terang transition-colors duration-state-change py-1" data-design-text-token="label-lg">Pengumuman</a>
+          <a href="#fasilitas" class="font-label text-label-lg text-putih-kebiruan hover:text-cyan-terang transition-colors duration-state-change py-1" data-design-text-token="label-lg">Fasilitas</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Page Header -->
+      <section class="bg-navy-gelap text-putih-kebiruan border-b border-light-primary-container">
+        <div class="max-w-[1280px] mx-auto px-page-margin py-10 flex items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-body text-body-sm text-putih-kebiruan opacity-95">
+              <a href="#beranda" class="hover:text-cyan-terang" data-design-text-token="body-sm">Beranda</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-cyan-terang" data-design-text-token="body-sm">Jadwal Lab</span>
+            </nav>
+            <h1 class="font-headline text-headline-lg text-putih-kebiruan" data-design-text-token="headline-lg">
+              Jadwal Pinjam Laboratorium
+            </h1>
+            <p class="font-body text-body-lg text-putih-kebiruan opacity-95 max-w-prose" data-design-text-token="body-lg">
+              Informasi keterisian dan status penggunaan seluruh laboratorium Fakultas Teknik. Data diperbarui oleh pengelola masing-masing laboratorium.
+            </p>
+          </div>
+          <a href="#laboratorium" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded border border-cyan-terang text-cyan-terang hover:bg-light-primary-container transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">science</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Direktori Laboratorium</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Filter Bar (Laboratorium & Tanggal) -->
+      <section class="py-8 bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <div class="max-w-[1280px] mx-auto px-page-margin grid grid-cols-12 gap-gutter-md items-end">
+          <div class="col-span-5">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-navy-gelap" data-design-text-token="label-md">Filter Laboratorium</span>
+              <select id="filter-lab" class="w-full px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-navy-gelap focus:border-navy-gelap focus:ring-2 focus:ring-cyan-terang focus:outline-none">
+                <option value="all">Semua Laboratorium</option>
+                <option value="Lab Sistem Kendali &amp; Robotika">Lab Sistem Kendali &amp; Robotika</option>
+                <option value="Lab Jaringan &amp; Komputasi Awan">Lab Jaringan &amp; Komputasi Awan</option>
+                <option value="Lab Struktur &amp; Uji Material">Lab Struktur &amp; Uji Material</option>
+                <option value="Lab Konversi Energi &amp; Termal">Lab Konversi Energi &amp; Termal</option>
+                <option value="Lab Ergonomi &amp; Sistem Produksi">Lab Ergonomi &amp; Sistem Produksi</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="col-span-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-navy-gelap" data-design-text-token="label-md">Filter Tanggal</span>
+              <input id="filter-date" type="date" class="w-full px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-navy-gelap tabular-nums focus:border-navy-gelap focus:ring-2 focus:ring-cyan-terang focus:outline-none">
+            </label>
+          </div>
+
+          <div class="col-span-3 flex justify-end">
+            <button id="reset-schedule-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-navy-gelap hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Tampilkan Semua</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Schedule Table -->
+      <section class="py-16 bg-latar">
+        <div class="max-w-[1280px] mx-auto px-page-margin flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <p id="schedule-count" class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">
+              Menampilkan 6 jadwal peminjaman laboratorium
+            </p>
+            <div class="flex items-center gap-gutter-md">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-info" aria-hidden="true"></span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Terjadwal</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Selesai</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-light-error" aria-hidden="true"></span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Batal</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-md">
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-5 py-3.5 font-label text-label-md text-navy-gelap">
+                      <span data-design-text-token="label-md">Tanggal</span>
+                    </th>
+                    <th scope="col" class="px-5 py-3.5 font-label text-label-md text-navy-gelap">
+                      <span data-design-text-token="label-md">Waktu</span>
+                    </th>
+                    <th scope="col" class="px-5 py-3.5 font-label text-label-md text-navy-gelap">
+                      <span data-design-text-token="label-md">Laboratorium</span>
+                    </th>
+                    <th scope="col" class="px-5 py-3.5 font-label text-label-md text-navy-gelap">
+                      <span data-design-text-token="label-md">Kegiatan / Mata Kuliah</span>
+                    </th>
+                    <th scope="col" class="px-5 py-3.5 font-label text-label-md text-navy-gelap">
+                      <span data-design-text-token="label-md">Penanggung Jawab</span>
+                    </th>
+                    <th scope="col" class="px-5 py-3.5 font-label text-label-md text-navy-gelap">
+                      <span data-design-text-token="label-md">Status</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="schedule-tbody" class="divide-y divide-light-outline-variant">
+                  <tr data-lab="Lab Sistem Kendali &amp; Robotika" data-date="2026-12-28" class="schedule-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-5 py-4 font-body text-body-md text-navy-gelap tabular-nums" data-design-text-token="body-md">28 Des 2026</td>
+                    <td class="px-5 py-4 font-body text-body-md text-navy-gelap tabular-nums" data-design-text-token="body-md">08.00–10.30 WIB</td>
+                    <td class="px-5 py-4 font-title text-title-sm text-navy-gelap" data-design-text-token="title-sm">Lab Sistem Kendali &amp; Robotika</td>
+                    <td class="px-5 py-4 font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Praktikum Sistem Kendali Digital (Kelas A)</td>
+                    <td class="px-5 py-4 font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Dr. Eng. Hendra Wijaya, M.T.</td>
+                    <td class="px-5 py-4">
+                      <span data-component-id="badge-status-scheduled" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-info-container text-on-info-container border border-info">
+                        <span class="font-label text-label-sm" data-design-text-token="label-sm">Terjadwal</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr data-lab="Lab Jaringan &amp; Komputasi Awan" data-date="2026-12-28" class="schedule-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-5 py-4 font-body text-body-md text-navy-gelap tabular-nums" data-design-text-token="body-md">28 Des 2026</td>
+                    <td class="px-5 py-4 font-body text-body-md text-navy-gelap tabular-nums" data-design-text-token="body-md">10.30–13.00 WIB</td>
+                    <td class="px-5 py-4 font-title text-title-sm text-navy-gelap" data-design-text-token="title-sm">Lab Jaringan &amp; Komputasi Awan</td>
+                    <td class="px-5 py-4 font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Praktikum Keamanan Jaringan &amp; Firewall</td>
+                    <td class="px-5 py-4 font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Ir. Ratna Sari Dewi, M.Kom.</td>
+                    <td class="px-5 py-4">
+                      <span data-component-id="badge-status-scheduled" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-info-container text-on-info-container border border-info">
+                        <span class="font-label text-label-sm" data-design-text-token="label-sm">Terjadwal</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr data-lab="Lab Struktur &amp; Uji Material" data-date="2026-12-27" class="schedule-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-5 py-4 font-body text-body-md text-navy-gelap tabular-nums" data-design-text-token="body-md">27 Des 2026</td>
+                    <td class="px-5 py-4 font-body text-body-md text-navy-gelap tabular-nums" data-design-text-token="body-md">09.00–12.00 WIB</td>
+                    <td class="px-5 py-4 font-title text-title-sm text-navy-gelap" data-design-text-token="title-sm">Lab Struktur &amp; Uji Material</td>
+                    <td class="px-5 py-4 font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Pengujian Kuat Tekan Beton Mutu Tinggi</td>
+                    <td class="px-5 py-4 font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Dr. Ir. Agus Santoso, M.T.</td>
+                    <td class="px-5 py-4">
+                      <span data-component-id="badge-status-done" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-success-container text-on-success-container border border-success">
+                        <span class="font-label text-label-sm" data-design-text-token="label-sm">Selesai</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr data-lab="Lab Konversi Energi &amp; Termal" data-date="2026-12-27" class="schedule-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-5 py-4 font-body text-body-md text-navy-gelap tabular-nums" data-design-text-token="body-md">27 Des 2026</td>
+                    <td class="px-5 py-4 font-body text-body-md text-navy-gelap tabular-nums" data-design-text-token="body-md">13.30–16.00 WIB</td>
+                    <td class="px-5 py-4 font-title text-title-sm text-navy-gelap" data-design-text-token="title-sm">Lab Konversi Energi &amp; Termal</td>
+                    <td class="px-5 py-4 font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Praktikum Termodinamika &amp; Turbin Mikro</td>
+                    <td class="px-5 py-4 font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Prof. Dr. Budi Hartono, M.Eng.</td>
+                    <td class="px-5 py-4">
+                      <span data-component-id="badge-status-done" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-success-container text-on-success-container border border-success">
+                        <span class="font-label text-label-sm" data-design-text-token="label-sm">Selesai</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr data-lab="Lab Ergonomi &amp; Sistem Produksi" data-date="2026-12-26" class="schedule-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-5 py-4 font-body text-body-md text-navy-gelap tabular-nums" data-design-text-token="body-md">26 Des 2026</td>
+                    <td class="px-5 py-4 font-body text-body-md text-navy-gelap tabular-nums" data-design-text-token="body-md">10.00–12.00 WIB</td>
+                    <td class="px-5 py-4 font-title text-title-sm text-navy-gelap" data-design-text-token="title-sm">Lab Ergonomi &amp; Sistem Produksi</td>
+                    <td class="px-5 py-4 font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Simulasi Lini Perakitan &amp; Antropometri</td>
+                    <td class="px-5 py-4 font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Dr. Siti Aminah, S.T., M.T.</td>
+                    <td class="px-5 py-4">
+                      <span data-component-id="badge-status-done" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-success-container text-on-success-container border border-success">
+                        <span class="font-label text-label-sm" data-design-text-token="label-sm">Selesai</span>
+                      </span>
+                    </td>
+                  </tr>
+
+                  <tr data-lab="Lab Sistem Kendali &amp; Robotika" data-date="2026-12-24" class="schedule-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-5 py-4 font-body text-body-md text-navy-gelap tabular-nums" data-design-text-token="body-md">24 Des 2026</td>
+                    <td class="px-5 py-4 font-body text-body-md text-navy-gelap tabular-nums" data-design-text-token="body-md">14.00–16.00 WIB</td>
+                    <td class="px-5 py-4 font-title text-title-sm text-navy-gelap" data-design-text-token="title-sm">Lab Sistem Kendali &amp; Robotika</td>
+                    <td class="px-5 py-4 font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Kalibrasi Sensor LiDAR Autonomous Rover</td>
+                    <td class="px-5 py-4 font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Bima Sakti, S.T.</td>
+                    <td class="px-5 py-4">
+                      <span data-component-id="badge-status-cancelled" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-light-error-container text-light-on-error-container border border-light-error">
+                        <span class="font-label text-label-sm" data-design-text-token="label-sm">Batal</span>
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="schedule-empty" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-10 flex flex-col items-center text-center gap-gutter-sm">
+            <div class="w-12 h-12 rounded-full bg-light-surface-container-low text-navy-gelap flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">event_busy</span>
+            </div>
+            <h3 class="font-title text-title-md text-navy-gelap" data-design-text-token="title-md">Belum ada jadwal</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-md" data-design-text-token="body-md">
+              Belum ada jadwal peminjaman laboratorium untuk filter atau tanggal yang dipilih.
+            </p>
+          </div>
+
+          <!-- Empty State Preview (Hari Libur / Tanpa Jadwal) -->
+          <div class="bg-light-surface-container-lowest border border-dashed border-light-outline-variant rounded-md p-8 flex flex-col items-center text-center gap-gutter-sm">
+            <div class="w-12 h-12 rounded-full bg-light-surface-container-low text-navy-gelap flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">event_busy</span>
+            </div>
+            <h3 class="font-title text-title-md text-navy-gelap" data-design-text-token="title-md">Belum ada jadwal</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-md" data-design-text-token="body-md">
+              Tampilan ini muncul saat tanggal yang dipilih (misalnya hari libur akademik) belum memiliki jadwal peminjaman laboratorium.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Shell Parity) -->
+    <footer class="bg-navy-gelap text-putih-kebiruan border-t border-light-primary-container">
+      <div class="max-w-[1280px] mx-auto px-page-margin py-12 grid grid-cols-12 gap-gutter-xl">
+        <div class="col-span-5 flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded bg-cyan-terang text-on-cyan-terang flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">engineering</span>
+            </div>
+            <span class="font-title text-title-lg text-putih-kebiruan" data-design-text-token="title-lg">Fakultas Teknik</span>
+          </div>
+          <p class="font-body text-body-md text-putih-kebiruan opacity-95 max-w-prose" data-design-text-token="body-md">
+            Jl. Teknik Raya No. 1, Kampus Terpadu, Indonesia 55281. Pusat unggulan pendidikan, penelitian, dan pengabdian masyarakat di bidang rekayasa.
+          </p>
+          <div class="flex flex-col gap-gutter-xs text-putih-kebiruan opacity-90">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-cyan-terang" aria-hidden="true">call</span>
+              <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">(0274) 555-0192</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-cyan-terang" aria-hidden="true">mail</span>
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">sekretariat@ft.univ.ac.id</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-3 flex flex-col gap-gutter-sm">
+          <span class="font-title text-title-sm text-kuning" data-design-text-token="title-sm">Navigasi Portal</span>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li><a href="#beranda" class="font-body text-body-md text-putih-kebiruan hover:text-cyan-terang" data-design-text-token="body-md">Beranda</a></li>
+            <li><a href="#profil" class="font-body text-body-md text-putih-kebiruan hover:text-cyan-terang" data-design-text-token="body-md">Profil</a></li>
+            <li><a href="#program-studi" class="font-body text-body-md text-putih-kebiruan hover:text-cyan-terang" data-design-text-token="body-md">Program Studi</a></li>
+            <li><a href="#fasilitas" class="font-body text-body-md text-putih-kebiruan hover:text-cyan-terang" data-design-text-token="body-md">Fasilitas</a></li>
+          </ul>
+        </div>
+
+        <div class="col-span-4 flex flex-col gap-gutter-sm">
+          <span class="font-title text-title-sm text-kuning" data-design-text-token="title-sm">Layanan &amp; Informasi</span>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li><a href="#laboratorium" class="font-body text-body-md text-putih-kebiruan hover:text-cyan-terang" data-design-text-token="body-md">Direktori Laboratorium</a></li>
+            <li><a href="#jadwal-lab" class="font-body text-body-md text-putih-kebiruan hover:text-cyan-terang" data-design-text-token="body-md">Jadwal Pinjam Lab</a></li>
+            <li><a href="#berita" class="font-body text-body-md text-putih-kebiruan hover:text-cyan-terang" data-design-text-token="body-md">Berita Fakultas</a></li>
+            <li><a href="#pengumuman" class="font-body text-body-md text-putih-kebiruan hover:text-cyan-terang" data-design-text-token="body-md">Pengumuman Akademik</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-light-primary-container py-4">
+        <div class="max-w-[1280px] mx-auto px-page-margin flex items-center justify-between">
+          <span class="font-body text-body-sm text-putih-kebiruan opacity-95" data-design-text-token="body-sm">© 2026 Fakultas Teknik. Seluruh hak cipta dilindungi.</span>
+          <a href="#admin-login" class="font-label text-label-sm text-cyan-terang hover:underline" data-design-text-token="label-sm">Portal Admin</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const filterLab = document.getElementById('filter-lab');
+    const filterDate = document.getElementById('filter-date');
+    const resetBtn = document.getElementById('reset-schedule-btn');
+    const rows = document.querySelectorAll('.schedule-row');
+    const countEl = document.getElementById('schedule-count');
+    const emptyEl = document.getElementById('schedule-empty');
+
+    function filterSchedule() {
+      const lab = filterLab?.value || 'all';
+      const date = filterDate?.value || '';
+      let visible = 0;
+      rows.forEach((row) => {
+        const matchLab = lab === 'all' || row.getAttribute('data-lab') === lab;
+        const matchDate = !date || row.getAttribute('data-date') === date;
+        if (matchLab && matchDate) {
+          row.removeAttribute('hidden');
+          visible++;
+        } else {
+          row.setAttribute('hidden', '');
+        }
+      });
+      if (countEl) countEl.textContent = `Menampilkan ${visible} jadwal peminjaman laboratorium`;
+      if (emptyEl) {
+        if (visible === 0) emptyEl.removeAttribute('hidden');
+        else emptyEl.setAttribute('hidden', '');
+      }
+    }
+
+    filterLab?.addEventListener('change', filterSchedule);
+    filterDate?.addEventListener('change', filterSchedule);
+    resetBtn?.addEventListener('click', () => {
+      if (filterLab) filterLab.value = 'all';
+      if (filterDate) filterDate.value = '';
+      filterSchedule();
+    });
+  </script>
+
+
+</body></html>

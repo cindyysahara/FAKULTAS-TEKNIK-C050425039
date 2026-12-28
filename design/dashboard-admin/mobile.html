@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin Mobile — Fakultas Teknik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ca2fffbcf88d69ce===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-gelap': '#0B1426',
+        'putih-kebiruan': '#E8F0FE',
+        'cyan-terang': '#22D3EE',
+        'on-cyan-terang': '#0B1426',
+        'kuning': '#FACC15',
+        'on-kuning': '#0B1426',
+        'latar': '#F8FAFC',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0B1426',
+        'light-on-primary': '#E8F0FE',
+        'light-primary-container': '#131B2E',
+        'light-on-primary-container': '#E8F0FE',
+        'light-secondary': '#006877',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D4F7FF',
+        'light-on-secondary-container': '#00363E',
+        'light-tertiary': '#735C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFF0CA',
+        'light-on-tertiary-container': '#3C2F00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0B1426',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0B1426',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0B1426',
+        'light-inverse-on-surface': '#E8F0FE',
+        'light-inverse-primary': '#22D3EE',
+        'light-shadow': '#0B1426',
+        'light-scrim': '#0B1426',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-latar text-light-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-screen flex flex-col">
+
+    <header class="bg-navy-gelap text-putih-kebiruan border-b border-light-primary-container sticky top-0 z-30">
+      <div class="px-gutter-md h-14 flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-cyan-terang text-on-cyan-terang flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+          </div>
+          <span class="font-title text-title-sm text-putih-kebiruan" data-design-text-token="title-sm">Admin Portal</span>
+        </div>
+        <button id="admin-menu-btn" type="button" aria-label="Buka menu admin" aria-expanded="false" aria-controls="admin-nav-drawer" class="inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded border border-light-primary-container bg-light-primary-container text-putih-kebiruan">
+          <span class="material-symbols-outlined text-[20px]">menu</span>
+        </button>
+      </div>
+      <nav id="admin-nav-drawer" aria-label="Navigasi admin mobile" hidden class="bg-navy-gelap border-t border-light-primary-container px-gutter-md py-4 flex flex-col gap-gutter-sm">
+        <a href="#dashboard" class="font-label text-label-lg text-putih-kebiruan min-h-[44px] flex items-center" data-design-text-token="label-lg">Ringkasan</a>
+        <a href="#jadwal-lab" aria-current="page" class="font-label text-label-lg text-cyan-terang min-h-[44px] flex items-center" data-design-text-token="label-lg">Jadwal Lab</a>
+        <a href="#laboratorium" class="font-label text-label-lg text-putih-kebiruan min-h-[44px] flex items-center" data-design-text-token="label-lg">Data Laboratorium</a>
+        <a href="#berita" class="font-label text-label-lg text-putih-kebiruan min-h-[44px] flex items-center" data-design-text-token="label-lg">Kelola Berita</a>
+        <a href="#pengumuman" class="font-label text-label-lg text-putih-kebiruan min-h-[44px] flex items-center" data-design-text-token="label-lg">Pengumuman</a>
+        <a href="#admin-login" class="font-label text-label-lg text-kuning min-h-[44px] flex items-center" data-design-text-token="label-lg">Keluar Sesi</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-6 flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h1 class="font-headline text-headline-lg-mobile text-navy-gelap" data-design-text-token="headline-lg-mobile">Jadwal Lab</h1>
+        <a href="#tambah-jadwal" class="inline-flex items-center gap-gutter-xs px-4 min-h-[44px] rounded bg-navy-gelap text-putih-kebiruan font-label text-label-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-sm">Tambah</span>
+        </a>
+      </div>
+
+      <!-- KPI Grid -->
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Total Lab</span>
+          <p class="font-title text-title-lg text-navy-gelap tabular-nums" data-design-text-token="title-lg">24</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Terjadwal</span>
+          <p class="font-title text-title-lg text-navy-gelap tabular-nums" data-design-text-token="title-lg">18</p>
+        </div>
+      </div>
+
+      <!-- CRUD List Cards -->
+      <div class="flex flex-col gap-gutter-sm">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">28 Des 2026 • 08:00–10:30</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container border border-info font-label text-label-sm" data-design-text-token="label-sm">Terjadwal</span>
+          </div>
+          <h2 class="font-title text-title-md text-navy-gelap" data-design-text-token="title-md">Lab. Komputasi &amp; AI</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Dr. Hendra Wijaya — Praktikum Pembelajaran Mesin</p>
+          <div class="flex items-center gap-gutter-md pt-2 border-t border-light-outline-variant">
+            <button type="button" class="min-h-[44px] px-3 inline-flex items-center font-label text-label-sm text-light-secondary">Ubah</button>
+            <button type="button" class="min-h-[44px] px-3 inline-flex items-center font-label text-label-sm text-light-error">Hapus</button>
+          </div>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">27 Des 2026 • 09:00–12:00</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container border border-success font-label text-label-sm" data-design-text-token="label-sm">Selesai</span>
+          </div>
+          <h2 class="font-title text-title-md text-navy-gelap" data-design-text-token="title-md">Lab. Material &amp; Struktur</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tim Riset Beton — Uji Kuat Tekan Silinder</p>
+          <div class="flex items-center gap-gutter-md pt-2 border-t border-light-outline-variant">
+            <button type="button" class="min-h-[44px] px-3 inline-flex items-center font-label text-label-sm text-light-secondary">Ubah</button>
+            <button type="button" class="min-h-[44px] px-3 inline-flex items-center font-label text-label-sm text-light-error">Hapus</button>
+          </div>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">26 Des 2026 • 10:00–12:00</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container border border-light-error font-label text-label-sm" data-design-text-token="label-sm">Batal</span>
+          </div>
+          <h2 class="font-title text-title-md text-navy-gelap" data-design-text-token="title-md">Lab. Manufaktur CNC</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Himpunan Mesin — Pelatihan CAD/CAM</p>
+          <div class="flex items-center gap-gutter-md pt-2 border-t border-light-outline-variant">
+            <button type="button" class="min-h-[44px] px-3 inline-flex items-center font-label text-label-sm text-light-secondary">Ubah</button>
+            <button type="button" class="min-h-[44px] px-3 inline-flex items-center font-label text-label-sm text-light-error">Hapus</button>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('admin-menu-btn');
+      var nav = document.getElementById('admin-nav-drawer');
+      if(btn && nav){
+        btn.addEventListener('click', function(){
+          var isHidden = nav.hasAttribute('hidden');
+          if(isHidden){ nav.removeAttribute('hidden'); btn.setAttribute('aria-expanded','true'); }
+          else { nav.setAttribute('hidden',''); btn.setAttribute('aria-expanded','false'); }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
