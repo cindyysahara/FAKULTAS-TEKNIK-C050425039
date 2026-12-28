@@ -69,7 +69,7 @@ class LaboratoryController extends Controller
         $laboratory->update($data);
 
         if ($newImage !== null && $oldImage) {
-            Storage::disk($this->mediaDisk())->delete($oldImage);
+            Storage::delete($oldImage);
         }
 
         return redirect()
@@ -83,7 +83,7 @@ class LaboratoryController extends Controller
         $laboratory->delete();
 
         if ($image) {
-            Storage::disk($this->mediaDisk())->delete($image);
+            Storage::delete($image);
         }
 
         return redirect()
@@ -99,11 +99,6 @@ class LaboratoryController extends Controller
             return null;
         }
 
-        return $file->store('laboratories', $this->mediaDisk());
-    }
-
-    private function mediaDisk(): string
-    {
-        return (string) config('filesystems.media_disk', 'public');
+        return $file->store('laboratories');
     }
 }

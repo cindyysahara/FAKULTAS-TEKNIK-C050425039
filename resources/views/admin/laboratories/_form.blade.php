@@ -66,7 +66,7 @@
         @if ($laboratory->image)
             <div class="mt-4">
                 <p class="mb-2 text-body-sm text-light-on-surface-variant">Foto saat ini:</p>
-                <img src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk', 'public'))->url($laboratory->image) }}" alt="Foto {{ $laboratory->name }}" class="h-40 w-full max-w-sm rounded-md border border-light-outline-variant object-cover">
+                <img src="{{ \Illuminate\Support\Facades\Storage::url($laboratory->image) }}" alt="Foto {{ $laboratory->name }}" class="h-40 w-full max-w-sm rounded-md border border-light-outline-variant object-cover">
             </div>
         @endif
     </div>

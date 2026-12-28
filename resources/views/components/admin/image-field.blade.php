@@ -14,7 +14,7 @@
         } elseif (str_contains($current, '://')) {
             $previewUrl = $current;
         } else {
-            $previewUrl = \Illuminate\Support\Facades\Storage::disk(config('filesystems.media_disk', 'public'))->url($current);
+            $previewUrl = \Illuminate\Support\Facades\Storage::url($current);
         }
     }
 @endphp

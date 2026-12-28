@@ -13,20 +13,7 @@ return [
     |
     */
 
-    'default' => env('FILESYSTEM_DISK', 'local'),
-
-    /*
-    |--------------------------------------------------------------------------
-    | Media Disk
-    |--------------------------------------------------------------------------
-    |
-    | Disk untuk unggahan media (gambar) yang ditampilkan ke publik.
-    | Gunakan disk "public" untuk lokal, atau disk cloud (mis. supabase/s3)
-    | untuk produksi melalui konfigurasi environment.
-    |
-    */
-
-    'media_disk' => env('MEDIA_DISK', 'public'),
+    'default' => env('FILESYSTEM_DISK', 'public'),
 
     /*
     |--------------------------------------------------------------------------

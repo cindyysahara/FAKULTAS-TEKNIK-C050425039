@@ -55,8 +55,7 @@ class AdminOrganizationManagementTest extends TestCase
 
     public function test_admin_dapat_crud_program_studi_dengan_gambar(): void
     {
-        config()->set('filesystems.media_disk', 'public');
-        Storage::fake('public');
+        Storage::fake();
 
         $admin = User::factory()->admin()->create();
 
@@ -70,7 +69,7 @@ class AdminOrganizationManagementTest extends TestCase
         $store->assertRedirect(route('admin.study-programs.index'));
         $program = StudyProgram::query()->where('slug', 'teknik-biomedis')->firstOrFail();
         $this->assertNotNull($program->image);
-        Storage::disk('public')->assertExists($program->image);
+        Storage::assertExists($program->image);
 
         $this->actingAs($admin)->get(route('admin.study-programs.index'))->assertOk()->assertSee('Teknik Biomedis');
         $this->actingAs($admin)->get(route('admin.study-programs.create'))->assertOk();
@@ -88,14 +87,14 @@ class AdminOrganizationManagementTest extends TestCase
         $program->refresh();
         $this->assertSame('teknik-biomedis-terapan', $program->slug);
         $this->assertSame('D4', $program->degree);
-        Storage::disk('public')->assertMissing($oldImage);
-        Storage::disk('public')->assertExists($program->image);
+        Storage::assertMissing($oldImage);
+        Storage::assertExists($program->image);
 
         $newImage = $program->image;
         $delete = $this->actingAs($admin)->delete(route('admin.study-programs.destroy', $program));
         $delete->assertRedirect(route('admin.study-programs.index'));
         $this->assertDatabaseMissing('study_programs', ['id' => $program->id]);
-        Storage::disk('public')->assertMissing($newImage);
+        Storage::assertMissing($newImage);
     }
 
     public function test_program_studi_yang_masih_memiliki_lab_tidak_dapat_dihapus(): void
@@ -137,8 +136,7 @@ class AdminOrganizationManagementTest extends TestCase
 
     public function test_admin_dapat_crud_fasilitas_dengan_gambar(): void
     {
-        config()->set('filesystems.media_disk', 'public');
-        Storage::fake('public');
+        Storage::fake();
 
         $admin = User::factory()->admin()->create();
 
@@ -151,7 +149,7 @@ class AdminOrganizationManagementTest extends TestCase
 
         $facility = Facility::query()->where('slug', 'ruang-kreativitas-mahasiswa')->firstOrFail();
         $this->assertNotNull($facility->image);
-        Storage::disk('public')->assertExists($facility->image);
+        Storage::assertExists($facility->image);
 
         $this->actingAs($admin)->get(route('admin.facilities.index'))->assertOk()->assertSee('Ruang Kreativitas Mahasiswa');
         $this->actingAs($admin)->get(route('admin.facilities.edit', $facility))->assertOk();
@@ -181,8 +179,7 @@ class AdminOrganizationManagementTest extends TestCase
 
     public function test_admin_dapat_mengubah_profil_fakultas_tanpa_menggandakan_baris(): void
     {
-        config()->set('filesystems.media_disk', 'public');
-        Storage::fake('public');
+        Storage::fake();
 
         $admin = User::factory()->admin()->create();
         $profile = SiteProfile::factory()->create([
@@ -208,7 +205,7 @@ class AdminOrganizationManagementTest extends TestCase
         $this->assertSame('Prof. Dr. Ir. Bambang Sutrisno, M.T.', $profile->dean_name);
         $this->assertSame(2, count($profile->missionLines()));
         $this->assertNotNull($profile->dean_photo);
-        Storage::disk('public')->assertExists($profile->dean_photo);
+        Storage::assertExists($profile->dean_photo);
 
         // Juga berjalan saat tabel profil masih kosong (belum di-seed)
         SiteProfile::query()->delete();

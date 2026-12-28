@@ -22,8 +22,7 @@ class AdminContentManagementTest extends TestCase
 
     public function test_editor_dapat_menambah_berita_dengan_gambar(): void
     {
-        config()->set('filesystems.media_disk', 'public');
-        Storage::fake('public');
+        Storage::fake();
 
         $editor = User::factory()->editor()->create();
 
@@ -42,7 +41,7 @@ class AdminContentManagementTest extends TestCase
         $this->assertSame($editor->id, $post->user_id);
         $this->assertSame('2026-12-20 08:30:00', $post->published_at?->format('Y-m-d H:i:s'));
         $this->assertNotNull($post->image);
-        Storage::disk('public')->assertExists($post->image);
+        Storage::assertExists($post->image);
 
         $this->actingAs($editor)->get(route('admin.posts.index'))
             ->assertOk()
@@ -51,13 +50,12 @@ class AdminContentManagementTest extends TestCase
 
     public function test_editor_dapat_memperbarui_dan_menghapus_berita_dan_pengumuman(): void
     {
-        config()->set('filesystems.media_disk', 'public');
-        Storage::fake('public');
+        Storage::fake();
 
         $author = User::factory()->admin()->create();
         $editor = User::factory()->editor()->create();
 
-        $oldImage = UploadedFile::fake()->create('lama.jpg', 100, 'image/jpeg')->store('posts', 'public');
+        $oldImage = UploadedFile::fake()->create('lama.jpg', 100, 'image/jpeg')->store('posts');
         $post = Post::factory()->for($author)->create([
             'title' => 'Berita Awal',
             'slug' => 'berita-awal',
@@ -78,15 +76,15 @@ class AdminContentManagementTest extends TestCase
         $this->assertSame('berita-awal', $post->slug);
         $this->assertSame($author->id, $post->user_id, 'Penulis asli tidak boleh berubah saat diedit editor lain.');
         $this->assertNull($post->published_at, 'published_at kosong harus menjadi null (draf).');
-        Storage::disk('public')->assertMissing($oldImage);
-        Storage::disk('public')->assertExists($post->image);
+        Storage::assertMissing($oldImage);
+        Storage::assertExists($post->image);
 
         $this->actingAs($editor)->get(route('admin.posts.edit', $post))->assertOk();
 
         $delete = $this->actingAs($editor)->delete(route('admin.posts.destroy', $post));
         $delete->assertRedirect(route('admin.posts.index'));
         $this->assertDatabaseMissing('posts', ['id' => $post->id]);
-        Storage::disk('public')->assertMissing($post->image);
+        Storage::assertMissing($post->image);
 
         // Pengumuman
         $this->actingAs($editor)->get(route('admin.announcements.create'))->assertOk();
@@ -188,11 +186,10 @@ class AdminContentManagementTest extends TestCase
 
     public function test_opsi_hapus_gambar_berita_mengosongkan_kolom_gambar(): void
     {
-        config()->set('filesystems.media_disk', 'public');
-        Storage::fake('public');
+        Storage::fake();
 
         $admin = User::factory()->admin()->create();
-        $path = UploadedFile::fake()->create('gambar.jpg', 100, 'image/jpeg')->store('posts', 'public');
+        $path = UploadedFile::fake()->create('gambar.jpg', 100, 'image/jpeg')->store('posts');
         $post = Post::factory()->for($admin)->create(['image' => $path]);
 
         $this->actingAs($admin)->put(route('admin.posts.update', $post), [
@@ -205,7 +202,7 @@ class AdminContentManagementTest extends TestCase
 
         $post->refresh();
         $this->assertNull($post->image);
-        Storage::disk('public')->assertMissing($path);
+        Storage::assertMissing($path);
     }
 
     private function uploadedImage(string $name): UploadedFile

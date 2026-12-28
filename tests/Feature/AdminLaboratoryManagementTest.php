@@ -34,7 +34,7 @@ class AdminLaboratoryManagementTest extends TestCase
 
     public function test_admin_dapat_menambah_laboratorium_dengan_gambar(): void
     {
-        Storage::fake('public');
+        Storage::fake();
 
         $admin = User::factory()->admin()->create();
         $program = StudyProgram::factory()->create(['name' => 'S1 Teknik Elektro']);
@@ -56,7 +56,7 @@ class AdminLaboratoryManagementTest extends TestCase
         $this->assertSame('Lab Robotika Cerdas', $laboratory->name);
         $this->assertSame($program->id, $laboratory->study_program_id);
         $this->assertNotNull($laboratory->image);
-        Storage::disk('public')->assertExists($laboratory->image);
+        Storage::assertExists($laboratory->image);
     }
 
     public function test_slug_laboratorium_harus_unik(): void
@@ -83,12 +83,12 @@ class AdminLaboratoryManagementTest extends TestCase
 
     public function test_admin_dapat_memperbarui_dan_menghapus_laboratorium(): void
     {
-        Storage::fake('public');
+        Storage::fake();
 
         $admin = User::factory()->admin()->create();
         $program = StudyProgram::factory()->create();
         $otherProgram = StudyProgram::factory()->create(['name' => 'S1 Teknik Mesin']);
-        $oldImage = UploadedFile::fake()->create('lama.jpg', 20, 'image/jpeg')->store('laboratories', 'public');
+        $oldImage = UploadedFile::fake()->create('lama.jpg', 20, 'image/jpeg')->store('laboratories');
         $laboratory = Laboratory::factory()->for($program)->create([
             'name' => 'Lab Lama',
             'slug' => 'lab-lama',
@@ -109,8 +109,8 @@ class AdminLaboratoryManagementTest extends TestCase
         $laboratory->refresh();
         $this->assertSame('lab-baru', $laboratory->slug);
         $this->assertSame($otherProgram->id, $laboratory->study_program_id);
-        Storage::disk('public')->assertMissing($oldImage);
-        Storage::disk('public')->assertExists($laboratory->image);
+        Storage::assertMissing($oldImage);
+        Storage::assertExists($laboratory->image);
 
         $delete = $this->actingAs($admin)->delete(route('admin.laboratories.destroy', $laboratory));
         $delete->assertRedirect(route('admin.laboratories.index'));

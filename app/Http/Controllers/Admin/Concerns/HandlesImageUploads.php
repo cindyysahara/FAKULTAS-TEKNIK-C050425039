@@ -7,11 +7,6 @@ use Illuminate\Support\Facades\Storage;
 
 trait HandlesImageUploads
 {
-    private function mediaDisk(): string
-    {
-        return (string) config('filesystems.media_disk', 'public');
-    }
-
     /**
      * Mengembalikan pasangan kolom => path baru jika gambar diunggah atau dihapus.
      *
@@ -27,7 +22,7 @@ trait HandlesImageUploads
         $file = $request->file($field);
 
         if ($file !== null) {
-            $newPath = $file->store($directory, $this->mediaDisk());
+            $newPath = $file->store($directory);
 
             if (is_string($currentPath) && $currentPath !== '' && $currentPath !== $newPath) {
                 $this->deleteStoredImage($currentPath);
@@ -46,7 +41,7 @@ trait HandlesImageUploads
     }
 
     /**
-     * Hanya menghapus berkas yang benar-benar tersimpan di disk media (bukan aset bawaan public/images).
+     * Hanya menghapus berkas yang benar-benar tersimpan di disk default (bukan aset bawaan public/images).
      */
     private function deleteStoredImage(?string $path): void
     {
@@ -60,10 +55,8 @@ trait HandlesImageUploads
             return;
         }
 
-        $disk = Storage::disk($this->mediaDisk());
-
-        if ($disk->exists($path)) {
-            $disk->delete($path);
+        if (Storage::exists($path)) {
+            Storage::delete($path);
         }
     }
 }

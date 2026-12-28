@@ -7,8 +7,8 @@ use Illuminate\Support\Facades\Storage;
 class MediaUrl
 {
     /**
-     * Menghasilkan URL gambar untuk path aset bawaan (images/...), berkas unggahan di disk media,
-     * maupun URL absolut, dengan gambar fallback bila kolom kosong.
+     * Menghasilkan URL gambar untuk path aset bawaan (images/...), berkas unggahan di disk default
+     * (FILESYSTEM_DISK), maupun URL absolut, dengan gambar fallback bila kolom kosong.
      */
     public static function url(?string $path, string $fallback = 'images/hero_kampus_teknik.jpg'): string
     {
@@ -26,6 +26,6 @@ class MediaUrl
             return asset(ltrim($path, '/'));
         }
 
-        return Storage::disk((string) config('filesystems.media_disk', 'public'))->url($path);
+        return Storage::url($path);
     }
 }

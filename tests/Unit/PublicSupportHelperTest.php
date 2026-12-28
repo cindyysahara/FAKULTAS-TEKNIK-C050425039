@@ -19,8 +19,20 @@ class PublicSupportHelperTest extends TestCase
         $this->assertSame(asset('images/hero_kampus_teknik.jpg'), MediaUrl::url('   '));
         $this->assertSame('https://cdn.example.test/foto.jpg', MediaUrl::url('https://cdn.example.test/foto.jpg'));
 
-        $diskUrl = Storage::disk((string) config('filesystems.media_disk', 'public'))->url('posts/unggahan.jpg');
+        $diskUrl = Storage::url('posts/unggahan.jpg');
         $this->assertSame($diskUrl, MediaUrl::url('posts/unggahan.jpg'));
+    }
+
+    public function test_media_url_mengikuti_disk_default_dari_filesystem_disk(): void
+    {
+        config()->set('filesystems.default', 's3');
+        config()->set('filesystems.disks.s3.url', 'https://cdn.example.test/uploads');
+
+        $this->assertSame(
+            'https://cdn.example.test/uploads/posts/unggahan.jpg',
+            MediaUrl::url('posts/unggahan.jpg')
+        );
+        $this->assertSame(Storage::url('posts/unggahan.jpg'), MediaUrl::url('posts/unggahan.jpg'));
     }
 
     public function test_format_date_menghasilkan_label_tanggal_indonesia(): void

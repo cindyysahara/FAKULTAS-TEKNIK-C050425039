@@ -136,12 +136,11 @@ class AdminUserManagementTest extends TestCase
 
     public function test_menghapus_pengguna_ikut_menghapus_berita_pengumuman_dan_gambar_unggahannya(): void
     {
-        config()->set('filesystems.media_disk', 'public');
-        Storage::fake('public');
+        Storage::fake();
 
         $admin = User::factory()->admin()->create();
         $editor = User::factory()->editor()->create();
-        $imagePath = UploadedFile::fake()->create('konten.jpg', 50, 'image/jpeg')->store('posts', 'public');
+        $imagePath = UploadedFile::fake()->create('konten.jpg', 50, 'image/jpeg')->store('posts');
 
         $post = Post::factory()->for($editor)->create(['image' => $imagePath]);
         $announcement = Announcement::factory()->for($editor)->create();
@@ -152,7 +151,7 @@ class AdminUserManagementTest extends TestCase
         $this->assertDatabaseMissing('users', ['id' => $editor->id]);
         $this->assertDatabaseMissing('posts', ['id' => $post->id]);
         $this->assertDatabaseMissing('announcements', ['id' => $announcement->id]);
-        Storage::disk('public')->assertMissing($imagePath);
+        Storage::assertMissing($imagePath);
     }
 
     public function test_dasbor_menampilkan_statistik_dan_menu_sesuai_peran(): void

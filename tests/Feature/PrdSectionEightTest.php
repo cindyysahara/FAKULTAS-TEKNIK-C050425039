@@ -31,8 +31,7 @@ class PrdSectionEightTest extends TestCase
     {
         parent::setUp();
 
-        config()->set('filesystems.media_disk', 'public');
-        Storage::fake('public');
+        Storage::fake();
     }
 
     protected function tearDown(): void
@@ -153,7 +152,7 @@ class PrdSectionEightTest extends TestCase
         $this->assertSame(30, $lab->capacity);
         $this->assertSame('Dr. Ir. Kepala Laboratorium, M.T.', $lab->head_name);
         $this->assertNotNull($lab->image);
-        Storage::disk('public')->assertExists($lab->image);
+        Storage::assertExists($lab->image);
 
         $this->get(route('admin.laboratories.index'))
             ->assertOk()
@@ -348,7 +347,7 @@ class PrdSectionEightTest extends TestCase
         $this->assertSame($editor->id, $post->user_id);
         $this->assertSame('2026-12-01 09:30', $post->published_at?->format('Y-m-d H:i'));
         $this->assertNotNull($post->image);
-        Storage::disk('public')->assertExists($post->image);
+        Storage::assertExists($post->image);
 
         $this->get(route('admin.posts.index'))
             ->assertOk()
@@ -561,13 +560,13 @@ class PrdSectionEightTest extends TestCase
         // D: Menghapus lab ikut menghapus jadwalnya (PRD bagian 6) dan membersihkan gambar.
         $labImage = $lab->image;
         $this->assertNotNull($labImage);
-        Storage::disk('public')->assertExists($labImage);
+        Storage::assertExists($labImage);
 
         $this->actingAs($admin)->delete(route('admin.laboratories.destroy', $lab))
             ->assertRedirect(route('admin.laboratories.index'));
         $this->assertDatabaseMissing('laboratories', ['id' => $lab->id]);
         $this->assertDatabaseMissing('lab_schedules', ['id' => $extraSchedule->id]);
-        Storage::disk('public')->assertMissing($labImage);
+        Storage::assertMissing($labImage);
     }
 
     public function test_prd8_validasi_judul_nama_dan_gambar_berjalan_di_server(): void
@@ -648,7 +647,7 @@ class PrdSectionEightTest extends TestCase
 
             $facility = Facility::query()->where('name', 'Fasilitas Format '.$format)->firstOrFail();
             $this->assertNotNull($facility->image);
-            Storage::disk('public')->assertExists($facility->image);
+            Storage::assertExists($facility->image);
         }
 
         // Gambar: gif, pdf, dan ukuran > 2 MB ditolak.
@@ -978,6 +977,48 @@ class PrdSectionEightTest extends TestCase
             $this->assertSame(2, $paginatorTwo->currentPage());
             $this->assertSame($paginatorOne->total(), $paginatorTwo->total());
         }
+    }
+
+    public function test_prd8_unggahan_dan_pratinjau_gambar_mengikuti_disk_default(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $program = StudyProgram::factory()->create();
+
+        // Tampilan gambar publik dan pratinjau admin mengikuti disk default (FILESYSTEM_DISK).
+        config()->set('filesystems.default', 's3');
+        config()->set('filesystems.disks.s3.url', 'https://cdn.example.test/uploads');
+
+        $this->assertSame(
+            'https://cdn.example.test/uploads/posts/contoh.jpg',
+            MediaUrl::url('posts/contoh.jpg')
+        );
+
+        $existing = Laboratory::factory()->for($program)->create([
+            'name' => 'Lab Pratinjau Disk Default',
+            'image' => 'laboratories/contoh.jpg',
+        ]);
+        $this->actingAs($admin)
+            ->get(route('admin.laboratories.edit', $existing))
+            ->assertOk()
+            ->assertSee('https://cdn.example.test/uploads/laboratories/contoh.jpg');
+
+        // Unggahan baru ditulis ke disk default, bukan ke disk "public" yang ditulis langsung.
+        Storage::fake('s3');
+
+        $this->actingAs($admin)->post(route('admin.laboratories.store'), [
+            'study_program_id' => $program->id,
+            'name' => 'Lab Unggahan Disk Default',
+            'description' => 'Uji unggahan mengikuti FILESYSTEM_DISK.',
+            'location' => 'Gedung H',
+            'head_name' => 'Dr. Kepala Disk Default',
+            'capacity' => 20,
+            'image' => $this->imageUpload('jpg'),
+        ])->assertRedirect(route('admin.laboratories.index'));
+
+        $lab = Laboratory::query()->where('slug', 'lab-unggahan-disk-default')->firstOrFail();
+        $this->assertNotNull($lab->image);
+        Storage::assertExists($lab->image);
+        Storage::disk('public')->assertMissing($lab->image);
     }
 
     /**
