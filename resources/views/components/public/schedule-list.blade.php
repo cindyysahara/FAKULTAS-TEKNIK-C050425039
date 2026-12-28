@@ -7,7 +7,7 @@
         </div>
         <h3 class="font-title text-title-md text-navy-gelap">Belum ada jadwal</h3>
         <p class="font-body text-body-md text-light-on-surface-variant max-w-md">
-            Belum ada jadwal peminjaman laboratorium untuk filter atau tanggal yang dipilih.
+            Belum ada jadwal pemakaian laboratorium untuk filter atau tanggal yang dipilih.
         </p>
     </div>
 @else
@@ -29,16 +29,20 @@
             <tbody class="divide-y divide-light-outline-variant">
                 @foreach ($schedules as $schedule)
                     <tr class="hover:bg-light-surface-container-low transition-colors duration-120">
-                        <td class="px-5 py-4 font-body text-body-md text-navy-gelap tabular-nums whitespace-nowrap">{{ $schedule['dateLabel'] }}</td>
-                        <td class="px-5 py-4 font-body text-body-md text-navy-gelap tabular-nums whitespace-nowrap">{{ $schedule['time'] }}</td>
+                        <td class="px-5 py-4 font-body text-body-md text-navy-gelap tabular-nums whitespace-nowrap">{{ \App\Support\FormatDate::long($schedule->date) }}</td>
+                        <td class="px-5 py-4 font-body text-body-md text-navy-gelap tabular-nums whitespace-nowrap">{{ \App\Support\FormatDate::timeRange($schedule->start_time, $schedule->end_time) }}</td>
                         @if ($showLab)
                             <td class="px-5 py-4 font-title text-title-sm text-navy-gelap">
-                                <a href="{{ route('laboratorium.show', $schedule['labSlug']) }}" class="hover:text-light-secondary hover:underline">{{ $schedule['labName'] }}</a>
+                                @if ($schedule->laboratory)
+                                    <a href="{{ route('laboratorium.show', $schedule->laboratory->slug) }}" class="hover:text-light-secondary hover:underline">{{ $schedule->laboratory->name }}</a>
+                                @else
+                                    <span>-</span>
+                                @endif
                             </td>
                         @endif
-                        <td class="px-5 py-4 font-title text-title-sm text-navy-gelap">{{ $schedule['activity'] }}</td>
-                        <td class="px-5 py-4 font-body text-body-md text-light-on-surface-variant">{{ $schedule['borrower'] }}</td>
-                        <td class="px-5 py-4"><x-public.status-badge :status="$schedule['status']" /></td>
+                        <td class="px-5 py-4 font-title text-title-sm text-navy-gelap">{{ $schedule->activity }}</td>
+                        <td class="px-5 py-4 font-body text-body-md text-light-on-surface-variant">{{ $schedule->borrower }}</td>
+                        <td class="px-5 py-4"><x-public.status-badge :status="$schedule->status" /></td>
                     </tr>
                 @endforeach
             </tbody>
@@ -50,18 +54,22 @@
         @foreach ($schedules as $schedule)
             <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-gutter-sm">
                 <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-                    <span class="font-label text-label-sm text-light-secondary tabular-nums">{{ $schedule['dateLabel'] }} • {{ $schedule['time'] }}</span>
-                    <x-public.status-badge :status="$schedule['status']" />
+                    <span class="font-label text-label-sm text-light-secondary tabular-nums">{{ \App\Support\FormatDate::long($schedule->date) }} • {{ \App\Support\FormatDate::timeRange($schedule->start_time, $schedule->end_time) }}</span>
+                    <x-public.status-badge :status="$schedule->status" />
                 </div>
                 @if ($showLab)
                     <h2 class="font-title text-title-md text-navy-gelap">
-                        <a href="{{ route('laboratorium.show', $schedule['labSlug']) }}" class="hover:text-light-secondary">{{ $schedule['labName'] }}</a>
+                        @if ($schedule->laboratory)
+                            <a href="{{ route('laboratorium.show', $schedule->laboratory->slug) }}" class="hover:text-light-secondary">{{ $schedule->laboratory->name }}</a>
+                        @else
+                            <span>-</span>
+                        @endif
                     </h2>
-                    <p class="font-body text-body-md text-light-on-surface-variant">{{ $schedule['activity'] }}</p>
+                    <p class="font-body text-body-md text-light-on-surface-variant">{{ $schedule->activity }}</p>
                 @else
-                    <h3 class="font-title text-title-sm text-navy-gelap">{{ $schedule['activity'] }}</h3>
+                    <h3 class="font-title text-title-sm text-navy-gelap">{{ $schedule->activity }}</h3>
                 @endif
-                <span class="font-body text-body-sm text-light-on-surface-variant pt-2 border-t border-light-outline-variant">PJ: {{ $schedule['borrower'] }}</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant pt-2 border-t border-light-outline-variant">PJ: {{ $schedule->borrower }}</span>
             </article>
         @endforeach
     </div>

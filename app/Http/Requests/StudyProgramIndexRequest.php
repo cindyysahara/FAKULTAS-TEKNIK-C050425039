@@ -18,7 +18,7 @@ class StudyProgramIndexRequest extends FormRequest
     {
         return [
             'q' => ['nullable', 'string', 'max:100'],
-            'filter' => ['nullable', 'string', 'max:50'],
+            'filter' => ['nullable', 'string', 'max:20'],
             'page' => ['nullable', 'integer', 'min:1'],
         ];
     }

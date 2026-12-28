@@ -14,16 +14,22 @@
     />
 
     {{-- Filter & Pencarian --}}
-    <section class="py-5 lg:py-6 bg-light-surface-container-lowest border-b border-light-outline-variant" x-data>
+    <section class="py-5 lg:py-6 bg-light-surface-container-lowest border-b border-light-outline-variant">
         <form method="GET" action="{{ route('berita.index') }}" role="search" class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md lg:gap-gutter-lg">
-            <input type="hidden" name="kategori" value="{{ $filters['kategori'] }}">
-            <div class="flex flex-wrap items-center gap-gutter-xs lg:gap-gutter-sm" role="group" aria-label="Filter kategori berita">
-                @foreach ($categories as $key => $label)
-                    <button type="button"
-                        x-on:click="$el.form.elements.kategori.value = '{{ $key }}'; $el.form.submit()"
-                        class="px-3.5 py-1.5 rounded-full border font-label text-label-sm transition-colors duration-120 {{ $filters['kategori'] === $key ? 'bg-navy-gelap text-putih-kebiruan border-navy-gelap' : 'bg-light-surface-container-low text-navy-gelap border-light-outline-variant hover:border-navy-gelap' }}">
-                        {{ $label }}
-                    </button>
+            @if ($filters['tahun'] !== '')
+                <input type="hidden" name="tahun" value="{{ $filters['tahun'] }}">
+            @endif
+
+            <div class="flex flex-wrap items-center gap-gutter-xs lg:gap-gutter-sm" role="group" aria-label="Filter tahun terbit berita">
+                <a href="{{ route('berita.index', array_filter(['q' => $filters['q'] !== '' ? $filters['q'] : null])) }}"
+                    class="px-3.5 py-1.5 rounded-full border font-label text-label-sm transition-colors duration-120 {{ $filters['tahun'] === '' ? 'bg-navy-gelap text-putih-kebiruan border-navy-gelap' : 'bg-light-surface-container-low text-navy-gelap border-light-outline-variant hover:border-navy-gelap' }}">
+                    Semua
+                </a>
+                @foreach ($years as $year)
+                    <a href="{{ route('berita.index', array_filter(['tahun' => $year, 'q' => $filters['q'] !== '' ? $filters['q'] : null])) }}"
+                        class="px-3.5 py-1.5 rounded-full border font-label text-label-sm transition-colors duration-120 tabular-nums {{ $filters['tahun'] === $year ? 'bg-navy-gelap text-putih-kebiruan border-navy-gelap' : 'bg-light-surface-container-low text-navy-gelap border-light-outline-variant hover:border-navy-gelap' }}">
+                        {{ $year }}
+                    </a>
                 @endforeach
             </div>
 
@@ -56,7 +62,7 @@
                 <div class="bg-light-surface-container-lowest border border-dashed border-light-outline-variant rounded-md p-10 text-center flex flex-col items-center gap-gutter-sm">
                     <x-public.icon name="search" class="w-10 h-10 text-light-on-surface-variant" />
                     <h2 class="font-title text-title-lg text-navy-gelap">Berita tidak ditemukan</h2>
-                    <p class="font-body text-body-md text-light-on-surface-variant">Ubah kata kunci atau pilih kategori lain untuk melihat daftar berita.</p>
+                    <p class="font-body text-body-md text-light-on-surface-variant">Ubah kata kunci atau pilih tahun terbit lain untuk melihat daftar berita.</p>
                     <a href="{{ route('berita.index') }}" class="mt-2 inline-flex items-center px-4 py-2.5 rounded bg-navy-gelap text-putih-kebiruan font-label text-label-lg hover:bg-light-primary-container transition-colors duration-120">
                         Atur Ulang Filter
                     </a>
@@ -65,17 +71,17 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch">
                     @foreach ($paginator as $item)
                         <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
-                            <img src="{{ $item['image'] }}" alt="{{ $item['imageAlt'] }}" class="w-full h-40 lg:h-48 object-cover">
+                            <img src="{{ \App\Support\MediaUrl::url($item->image, 'images/berita_'.(($item->id % 3) + 1).'.jpg') }}" alt="{{ $item->title }}" class="w-full h-40 lg:h-48 object-cover">
                             <div class="p-4 lg:p-5 flex-1 flex flex-col justify-between gap-gutter-md">
                                 <div class="flex flex-col gap-gutter-xs lg:gap-gutter-sm">
                                     <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
-                                        <span class="font-label text-label-sm text-light-secondary">{{ $item['category'] }}</span>
-                                        <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">{{ $item['dateLabel'] }}</span>
+                                        <span class="font-label text-label-sm text-light-secondary">Berita Fakultas</span>
+                                        <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">{{ \App\Support\FormatDate::short($item->published_at) }}</span>
                                     </div>
-                                    <h2 class="font-title text-title-md lg:text-title-lg text-navy-gelap">{{ $item['title'] }}</h2>
-                                    <p class="font-body text-body-md text-light-on-surface-variant">{{ $item['excerpt'] }}</p>
+                                    <h2 class="font-title text-title-md lg:text-title-lg text-navy-gelap">{{ $item->title }}</h2>
+                                    <p class="font-body text-body-md text-light-on-surface-variant">{{ \App\Support\RichText::excerpt($item->excerpt ?: $item->body, 150) }}</p>
                                 </div>
-                                <a href="{{ route('berita.show', $item['slug']) }}" class="inline-flex items-center justify-between font-label text-label-md lg:text-label-lg text-light-secondary hover:underline pt-2 lg:pt-3 border-t border-light-outline-variant">
+                                <a href="{{ route('berita.show', $item->slug) }}" class="inline-flex items-center justify-between font-label text-label-md lg:text-label-lg text-light-secondary hover:underline pt-2 lg:pt-3 border-t border-light-outline-variant">
                                     <span>Baca Selengkapnya</span>
                                     <x-public.icon name="arrow-forward" class="w-[18px] h-[18px]" />
                                 </a>

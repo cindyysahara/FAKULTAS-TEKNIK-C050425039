@@ -3,46 +3,64 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StudyProgramIndexRequest;
-use App\Support\SampleContentData;
+use App\Models\StudyProgram;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 
 class StudyProgramController extends Controller
 {
+    private const PER_PAGE = 6;
+
     public function index(StudyProgramIndexRequest $request): View
     {
-        $filters = [
-            'q' => trim((string) $request->validated('q', '')),
-            'filter' => (string) $request->validated('filter', 'semua'),
-        ];
-        if (! in_array($filters['filter'], ['semua', 's1', 'unggul'], true)) {
-            $filters['filter'] = 'semua';
+        $degrees = StudyProgram::query()
+            ->select('degree')
+            ->distinct()
+            ->orderBy('degree')
+            ->pluck('degree');
+
+        $filterInput = (string) $request->validated('filter', 'semua');
+        $filter = 'semua';
+        if (mb_strtolower($filterInput) !== 'semua' && $filterInput !== '') {
+            $matchedDegree = $degrees->first(
+                fn (string $degree): bool => mb_strtolower($degree) === mb_strtolower($filterInput)
+            );
+            $filter = is_string($matchedDegree) ? $matchedDegree : 'semua';
         }
 
-        $programs = array_values(array_filter(
-            SampleContentData::studyPrograms(),
-            function (array $program) use ($filters): bool {
-                $matchFilter = match ($filters['filter']) {
-                    's1' => $program['degree'] === 'S1',
-                    'unggul' => $program['accreditationShort'] === 'Unggul',
-                    default => true,
-                };
-                $matchQuery = $filters['q'] === '' || str_contains($program['searchText'], strtolower($filters['q']));
+        $filters = [
+            'q' => trim((string) $request->validated('q', '')),
+            'filter' => $filter,
+        ];
 
-                return $matchFilter && $matchQuery;
-            }
-        ));
+        $paginator = StudyProgram::query()
+            ->withCount('laboratories')
+            ->when($filters['q'] !== '', function (Builder $query) use ($filters): void {
+                $keyword = '%'.mb_strtolower($filters['q']).'%';
+                $query->where(function (Builder $subQuery) use ($keyword): void {
+                    $subQuery->whereRaw('LOWER(name) LIKE ?', [$keyword])
+                        ->orWhereRaw('LOWER(description) LIKE ?', [$keyword]);
+                });
+            })
+            ->when($filters['filter'] !== 'semua', fn (Builder $query): Builder => $query->whereRaw('LOWER(degree) = ?', [mb_strtolower($filters['filter'])]))
+            ->orderBy('name')
+            ->paginate(self::PER_PAGE)
+            ->withQueryString();
 
         return view('program-studi.index', [
-            'programs' => $programs,
+            'paginator' => $paginator,
             'filters' => $filters,
-            'totalPrograms' => count(SampleContentData::studyPrograms()),
+            'degrees' => $degrees,
+            'totalPrograms' => StudyProgram::query()->count(),
         ]);
     }
 
     public function show(string $slug): View
     {
-        $program = SampleContentData::findStudyProgramBySlug($slug);
-        abort_if($program === null, 404, 'Program studi tidak ditemukan.');
+        $program = StudyProgram::query()
+            ->with(['laboratories' => fn ($query) => $query->orderBy('name')])
+            ->where('slug', $slug)
+            ->firstOrFail();
 
         return view('program-studi.show', [
             'program' => $program,

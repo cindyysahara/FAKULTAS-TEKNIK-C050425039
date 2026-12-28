@@ -118,3 +118,67 @@
 [x-cloak] {
     display: none !important;
 }
+
+/* Tipografi konten artikel/pengumuman dari kolom body (HTML yang sudah disanitasi) */
+.prose-public {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    max-width: 65ch;
+    font-size: 14px;
+    line-height: 24px;
+    color: var(--color-light-on-surface-variant);
+}
+
+@media (min-width: 1024px) {
+    .prose-public {
+        font-size: 16px;
+        line-height: 27px;
+    }
+}
+
+.prose-public p,
+.prose-public blockquote {
+    margin: 0;
+}
+
+.prose-public ul,
+.prose-public ol {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.prose-public ul {
+    list-style-type: disc;
+}
+
+.prose-public ol {
+    list-style-type: decimal;
+}
+
+.prose-public li::marker {
+    color: var(--color-light-secondary);
+}
+
+.prose-public strong {
+    color: var(--color-navy-gelap);
+    font-weight: 600;
+}
+
+.prose-public h2,
+.prose-public h3,
+.prose-public h4 {
+    margin: 0.5rem 0 0;
+    color: var(--color-navy-gelap);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.prose-public blockquote {
+    padding-left: 1rem;
+    border-left: 3px solid var(--color-light-secondary);
+}

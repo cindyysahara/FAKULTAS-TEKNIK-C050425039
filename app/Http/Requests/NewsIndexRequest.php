@@ -18,7 +18,7 @@ class NewsIndexRequest extends FormRequest
     {
         return [
             'q' => ['nullable', 'string', 'max:100'],
-            'kategori' => ['nullable', 'string', 'max:50'],
+            'tahun' => ['nullable', 'integer', 'min:1900', 'max:2100'],
             'page' => ['nullable', 'integer', 'min:1'],
         ];
     }

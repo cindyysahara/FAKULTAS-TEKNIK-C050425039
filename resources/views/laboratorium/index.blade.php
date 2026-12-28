@@ -40,8 +40,8 @@
                     <span class="font-label text-label-md text-navy-gelap">Filter Program Studi</span>
                     <select name="prodi" x-on:change="$el.form.submit()" class="w-full px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-navy-gelap focus:border-navy-gelap focus:ring-2 focus:ring-cyan-terang focus:outline-none">
                         <option value="all" @selected($filters['prodi'] === 'all')>Semua Program Studi ({{ $totalLabs }} Lab)</option>
-                        @foreach ($programs as $programKey => $programLabel)
-                            <option value="{{ $programKey }}" @selected($filters['prodi'] === $programKey)>{{ $programLabel }}</option>
+                        @foreach ($programs as $programSlug => $programLabel)
+                            <option value="{{ $programSlug }}" @selected($filters['prodi'] === $programSlug)>{{ $programLabel }}</option>
                         @endforeach
                     </select>
                 </label>
@@ -57,12 +57,15 @@
                 </div>
 
                 <div class="col-span-12 hidden lg:flex flex-wrap items-center gap-gutter-sm pt-1" role="group" aria-label="Filter cepat program studi">
-                    @foreach (['all' => 'Semua', ...$programs] as $programKey => $programLabel)
-                        <button type="button"
-                            x-on:click="$el.form.elements.prodi.value = '{{ $programKey }}'; $el.form.submit()"
-                            class="px-3.5 py-1.5 rounded-full border font-label text-label-sm transition-colors duration-120 {{ $filters['prodi'] === $programKey ? 'bg-navy-gelap text-putih-kebiruan border-navy-gelap' : 'bg-light-surface-container-low text-navy-gelap border-light-outline-variant hover:border-navy-gelap' }}">
+                    <a href="{{ route('laboratorium.index', array_filter(['q' => $filters['q'] !== '' ? $filters['q'] : null])) }}"
+                        class="px-3.5 py-1.5 rounded-full border font-label text-label-sm transition-colors duration-120 {{ $filters['prodi'] === 'all' ? 'bg-navy-gelap text-putih-kebiruan border-navy-gelap' : 'bg-light-surface-container-low text-navy-gelap border-light-outline-variant hover:border-navy-gelap' }}">
+                        Semua
+                    </a>
+                    @foreach ($programs as $programSlug => $programLabel)
+                        <a href="{{ route('laboratorium.index', array_filter(['prodi' => $programSlug, 'q' => $filters['q'] !== '' ? $filters['q'] : null])) }}"
+                            class="px-3.5 py-1.5 rounded-full border font-label text-label-sm transition-colors duration-120 {{ $filters['prodi'] === $programSlug ? 'bg-navy-gelap text-putih-kebiruan border-navy-gelap' : 'bg-light-surface-container-low text-navy-gelap border-light-outline-variant hover:border-navy-gelap' }}">
                             {{ $programLabel }}
-                        </button>
+                        </a>
                     @endforeach
                 </div>
             </form>
@@ -75,7 +78,7 @@
             <div class="flex items-center justify-between gap-gutter-sm">
                 <p class="font-body text-body-sm lg:text-body-md text-light-on-surface-variant tabular-nums">
                     <span class="lg:hidden">Menampilkan {{ $paginator->count() }} dari {{ $paginator->total() }} lab</span>
-                    <span class="hidden lg:inline">Menampilkan {{ $paginator->count() }} dari {{ $paginator->total() }} laboratorium aktif</span>
+                    <span class="hidden lg:inline">Menampilkan {{ $paginator->count() }} dari {{ $paginator->total() }} laboratorium</span>
                 </p>
                 <span class="font-label text-label-sm lg:text-label-md text-navy-gelap tabular-nums">
                     <span class="lg:hidden">Hal. {{ $paginator->currentPage() }} / {{ $paginator->lastPage() }}</span>
@@ -98,27 +101,27 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch">
                     @foreach ($paginator as $lab)
                         <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col h-full">
-                            <img src="{{ $lab['image'] }}" alt="{{ $lab['imageAlt'] }}" class="w-full h-40 lg:h-48 object-cover">
+                            <img src="{{ \App\Support\MediaUrl::url($lab->image, 'images/lab_highlight_'.(($lab->id % 3) + 1).'.jpg') }}" alt="{{ $lab->name }}" class="w-full h-40 lg:h-48 object-cover">
                             <div class="p-4 lg:p-5 flex-1 flex flex-col justify-between gap-gutter-md">
                                 <div class="flex flex-col gap-gutter-sm">
-                                    <span class="font-label text-label-sm text-light-secondary">{{ $lab['programLabel'] }}</span>
-                                    <h2 class="font-title text-title-md lg:text-title-lg text-navy-gelap">{{ $lab['name'] }}</h2>
+                                    <span class="font-label text-label-sm text-light-secondary">{{ $lab->studyProgram?->name ?? 'Laboratorium' }}</span>
+                                    <h2 class="font-title text-title-md lg:text-title-lg text-navy-gelap">{{ $lab->name }}</h2>
                                     <div class="flex flex-col gap-gutter-xs text-light-on-surface-variant pt-1">
                                         <div class="flex items-center gap-gutter-sm">
-                                            <x-public.icon name="location" class="w-4 h-4" />
-                                            <span class="font-body text-body-sm">{{ $lab['location'] }}</span>
+                                            <x-public.icon name="location" class="w-4 h-4 shrink-0" />
+                                            <span class="font-body text-body-sm">{{ $lab->location }}</span>
                                         </div>
                                         <div class="flex items-center gap-gutter-sm">
-                                            <x-public.icon name="user" class="w-4 h-4" />
-                                            <span class="font-body text-body-sm">{{ $lab['head'] }}</span>
+                                            <x-public.icon name="user" class="w-4 h-4 shrink-0" />
+                                            <span class="font-body text-body-sm">{{ $lab->head_name }}</span>
                                         </div>
                                         <div class="flex items-center gap-gutter-sm">
-                                            <x-public.icon name="users" class="w-4 h-4" />
-                                            <span class="font-body text-body-sm tabular-nums">Kapasitas: {{ $lab['capacity'] }} Mahasiswa</span>
+                                            <x-public.icon name="users" class="w-4 h-4 shrink-0" />
+                                            <span class="font-body text-body-sm tabular-nums">Kapasitas: {{ $lab->capacity }} Mahasiswa</span>
                                         </div>
                                     </div>
                                 </div>
-                                <a href="{{ route('laboratorium.show', $lab['slug']) }}" class="inline-flex items-center justify-between font-label text-label-md lg:text-label-lg text-light-secondary hover:underline pt-2 lg:pt-3 border-t border-light-outline-variant">
+                                <a href="{{ route('laboratorium.show', $lab->slug) }}" class="inline-flex items-center justify-between font-label text-label-md lg:text-label-lg text-light-secondary hover:underline pt-2 lg:pt-3 border-t border-light-outline-variant">
                                     <span>Detail &amp; Jadwal Lab</span>
                                     <x-public.icon name="arrow-forward" class="w-[18px] h-[18px]" />
                                 </a>

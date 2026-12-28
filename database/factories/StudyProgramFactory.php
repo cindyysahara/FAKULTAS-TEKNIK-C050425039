@@ -16,7 +16,7 @@ class StudyProgramFactory extends Factory
      */
     public function definition(): array
     {
-        $name = fake()->unique()->randomElement([
+        $baseName = fake()->randomElement([
             'Teknik Informatika',
             'Teknik Elektro',
             'Teknik Sipil',
@@ -24,6 +24,7 @@ class StudyProgramFactory extends Factory
             'Teknik Industri',
             'Arsitektur',
         ]);
+        $name = $baseName.' '.fake()->unique()->numberBetween(1, 999999);
 
         return [
             'name' => $name,

@@ -18,7 +18,7 @@
                     <span class="hidden lg:inline">Jadwal Pinjam Laboratorium</span>
                 </h1>
                 <p class="font-body text-body-md lg:text-body-lg text-putih-kebiruan opacity-95 max-w-prose">
-                    Informasi keterisian dan status penggunaan seluruh laboratorium Fakultas Teknik. Data diperbarui oleh pengelola masing-masing laboratorium.
+                    Informasi jadwal penggunaan seluruh laboratorium Fakultas Teknik. Data diperbarui oleh pengelola masing-masing laboratorium.
                 </p>
             </div>
             <a href="{{ route('laboratorium.index') }}" class="hidden lg:inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded border border-cyan-terang text-cyan-terang hover:bg-light-primary-container transition-colors duration-120 shrink-0">
@@ -36,7 +36,7 @@
                 <select name="lab" x-on:change="$el.form.submit()" class="w-full px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-navy-gelap focus:border-navy-gelap focus:ring-2 focus:ring-cyan-terang focus:outline-none">
                     <option value="all" @selected($filters['lab'] === 'all')>Semua Laboratorium</option>
                     @foreach ($labs as $lab)
-                        <option value="{{ $lab['slug'] }}" @selected($filters['lab'] === $lab['slug'] || $filters['lab'] === $lab['name'])>{{ $lab['name'] }}</option>
+                        <option value="{{ $lab->slug }}" @selected($filters['lab'] === $lab->slug)>{{ $lab->name }}</option>
                     @endforeach
                 </select>
             </label>
@@ -63,25 +63,31 @@
         <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-md">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-sm">
                 <p class="font-body text-body-sm lg:text-body-md text-light-on-surface-variant tabular-nums">
-                    Menampilkan {{ $paginator->count() }} dari {{ $paginator->total() }} jadwal peminjaman laboratorium
+                    Menampilkan {{ $paginator->count() }} dari {{ $paginator->total() }} jadwal pemakaian laboratorium
                 </p>
-                <div class="hidden lg:flex items-center gap-gutter-md">
-                    <span class="inline-flex items-center gap-gutter-xs">
-                        <span class="w-2.5 h-2.5 rounded-full bg-info" aria-hidden="true"></span>
-                        <span class="font-body text-body-sm text-light-on-surface-variant">Terjadwal</span>
+                <div class="flex flex-wrap items-center justify-between lg:justify-end gap-gutter-md">
+                    <span class="font-label text-label-sm lg:text-label-md text-navy-gelap tabular-nums">
+                        <span class="lg:hidden">Hal. {{ $paginator->currentPage() }} / {{ $paginator->lastPage() }}</span>
+                        <span class="hidden lg:inline">Halaman {{ $paginator->currentPage() }} dari {{ $paginator->lastPage() }}</span>
                     </span>
-                    <span class="inline-flex items-center gap-gutter-xs">
-                        <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
-                        <span class="font-body text-body-sm text-light-on-surface-variant">Selesai</span>
-                    </span>
-                    <span class="inline-flex items-center gap-gutter-xs">
-                        <span class="w-2.5 h-2.5 rounded-full bg-light-error" aria-hidden="true"></span>
-                        <span class="font-body text-body-sm text-light-on-surface-variant">Batal</span>
-                    </span>
+                    <div class="hidden lg:flex items-center gap-gutter-md">
+                        <span class="inline-flex items-center gap-gutter-xs">
+                            <span class="w-2.5 h-2.5 rounded-full bg-info" aria-hidden="true"></span>
+                            <span class="font-body text-body-sm text-light-on-surface-variant">Terjadwal</span>
+                        </span>
+                        <span class="inline-flex items-center gap-gutter-xs">
+                            <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+                            <span class="font-body text-body-sm text-light-on-surface-variant">Selesai</span>
+                        </span>
+                        <span class="inline-flex items-center gap-gutter-xs">
+                            <span class="w-2.5 h-2.5 rounded-full bg-light-error" aria-hidden="true"></span>
+                            <span class="font-body text-body-sm text-light-on-surface-variant">Batal</span>
+                        </span>
+                    </div>
                 </div>
             </div>
 
-            <x-public.schedule-list :schedules="$paginator->items()" :showLab="true" />
+            <x-public.schedule-list :schedules="$paginator" :showLab="true" />
 
             <x-public.pagination :paginator="$paginator" label="jadwal" />
         </div>

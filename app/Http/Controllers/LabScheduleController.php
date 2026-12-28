@@ -3,9 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\LabScheduleIndexRequest;
-use App\Support\PaginatorFactory;
-use App\Support\SampleLabData;
+use App\Models\Laboratory;
+use App\Models\LabSchedule;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
 
 class LabScheduleController extends Controller
 {
@@ -13,30 +14,25 @@ class LabScheduleController extends Controller
 
     public function index(LabScheduleIndexRequest $request): View
     {
+        $labs = Laboratory::query()->orderBy('name')->get(['id', 'name', 'slug']);
+
+        $labInput = (string) ($request->validated('lab') ?: 'all');
         $filters = [
-            'lab' => (string) $request->validated('lab', 'all'),
-            'date' => (string) $request->validated('date', ''),
+            'lab' => $labInput === 'all' || $labs->contains('slug', $labInput) ? $labInput : 'all',
+            'date' => (string) ($request->validated('date') ?: ''),
         ];
 
-        $labs = SampleLabData::laboratories();
-        $schedules = array_values(array_filter(
-            SampleLabData::schedules(),
-            function (array $schedule) use ($filters): bool {
-                $matchLab = $filters['lab'] === 'all'
-                    || $schedule['labSlug'] === $filters['lab']
-                    || $schedule['labName'] === $filters['lab'];
-                $matchDate = $filters['date'] === '' || $schedule['date'] === $filters['date'];
-
-                return $matchLab && $matchDate;
-            }
-        ));
-
-        $paginator = PaginatorFactory::make(
-            $schedules,
-            self::PER_PAGE,
-            (int) $request->validated('page', 1),
-            route('jadwal-lab.index')
-        );
+        $paginator = LabSchedule::query()
+            ->with('laboratory')
+            ->when($filters['lab'] !== 'all', fn (Builder $query): Builder => $query->whereHas(
+                'laboratory',
+                fn (Builder $labQuery): Builder => $labQuery->where('slug', $filters['lab'])
+            ))
+            ->when($filters['date'] !== '', fn (Builder $query): Builder => $query->whereDate('date', $filters['date']))
+            ->orderBy('date')
+            ->orderBy('start_time')
+            ->paginate(self::PER_PAGE)
+            ->withQueryString();
 
         return view('jadwal-lab.index', [
             'paginator' => $paginator,
