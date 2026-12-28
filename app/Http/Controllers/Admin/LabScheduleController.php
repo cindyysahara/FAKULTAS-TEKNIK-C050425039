@@ -38,7 +38,11 @@ class LabScheduleController extends Controller
 
     public function store(StoreLabScheduleRequest $request): RedirectResponse
     {
-        LabSchedule::query()->create($request->validated());
+        $data = $request->validated();
+        $data['start_time'] .= ':00';
+        $data['end_time'] .= ':00';
+
+        LabSchedule::query()->create($data);
 
         return redirect()
             ->route('admin.lab-schedules.index')
@@ -56,7 +60,11 @@ class LabScheduleController extends Controller
 
     public function update(UpdateLabScheduleRequest $request, LabSchedule $labSchedule): RedirectResponse
     {
-        $labSchedule->update($request->validated());
+        $data = $request->validated();
+        $data['start_time'] .= ':00';
+        $data['end_time'] .= ':00';
+
+        $labSchedule->update($data);
 
         return redirect()
             ->route('admin.lab-schedules.index')

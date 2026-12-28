@@ -71,12 +71,15 @@ class StoreLabScheduleRequest extends FormRequest
                     return;
                 }
 
+                $startTime = $this->input('start_time').':00';
+                $endTime = $this->input('end_time').':00';
+
                 $conflictExists = LabSchedule::query()
                     ->where('laboratory_id', $this->integer('laboratory_id'))
                     ->whereDate('date', (string) $this->input('date'))
                     ->where('status', '!=', LabSchedule::STATUS_BATAL)
-                    ->where('start_time', '<', (string) $this->input('end_time'))
-                    ->where('end_time', '>', (string) $this->input('start_time'))
+                    ->whereTime('start_time', '<', $endTime)
+                    ->whereTime('end_time', '>', $startTime)
                     ->exists();
 
                 if ($conflictExists) {
