@@ -1,7 +1,14 @@
 <?php
 
+use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\FacilityController as AdminFacilityController;
 use App\Http\Controllers\Admin\LaboratoryController as AdminLaboratoryController;
 use App\Http\Controllers\Admin\LabScheduleController as AdminLabScheduleController;
+use App\Http\Controllers\Admin\PostController as AdminPostController;
+use App\Http\Controllers\Admin\SiteProfileController as AdminSiteProfileController;
+use App\Http\Controllers\Admin\StudyProgramController as AdminStudyProgramController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\FacilityController;
@@ -38,14 +45,26 @@ Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
     ->name('logout');
 
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/', function () {
-        return view('admin.dashboard');
-    })->name('dashboard');
+    Route::get('/', AdminDashboardController::class)->name('dashboard');
+
+    Route::middleware('role:admin,editor')->group(function () {
+        Route::resource('posts', AdminPostController::class)->except('show');
+        Route::resource('announcements', AdminAnnouncementController::class)->except('show');
+    });
 
     Route::middleware('role:admin')->group(function () {
         Route::resource('laboratories', AdminLaboratoryController::class)->except('show');
         Route::resource('lab-schedules', AdminLabScheduleController::class)
             ->except('show')
             ->parameters(['lab-schedules' => 'lab_schedule']);
+        Route::resource('study-programs', AdminStudyProgramController::class)
+            ->except('show')
+            ->parameters(['study-programs' => 'study_program']);
+        Route::resource('facilities', AdminFacilityController::class)->except('show');
+        Route::resource('users', AdminUserController::class)->except('show');
+
+        Route::get('site-profile', [AdminSiteProfileController::class, 'edit'])->name('site-profile.edit');
+        Route::match(['put', 'patch'], 'site-profile', [AdminSiteProfileController::class, 'update'])
+            ->name('site-profile.update');
     });
 });

@@ -5,7 +5,7 @@
 ])
 
 @section('actions')
-    <a href="{{ route('admin.lab-schedules.create') }}" class="inline-flex min-h-11 items-center rounded-md bg-biru px-4 py-2 font-label text-label-md text-putih transition hover:bg-navy-gelap focus:outline-none focus:ring-2 focus:ring-cyan-terang">
+    <a href="{{ route('admin.lab-schedules.create') }}" class="inline-flex min-h-11 items-center rounded-md bg-navy-gelap px-4 py-2 font-label text-label-md text-putih-kebiruan transition hover:bg-navy-gelap focus:outline-none focus:ring-2 focus:ring-cyan-terang">
         Tambah Jadwal
     </a>
 @endsection

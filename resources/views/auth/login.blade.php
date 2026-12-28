@@ -5,7 +5,7 @@
 @section('content')
     <section id="konten-utama" tabindex="-1" class="mx-auto flex min-h-[calc(100vh-10rem)] max-w-7xl items-center px-4 py-10 sm:px-6 lg:px-8">
         <div class="mx-auto w-full max-w-md rounded-md border border-light-outline-variant bg-putih-kebiruan p-6 shadow-sm sm:p-8">
-            <p class="font-label text-label-sm uppercase tracking-[0.12em] text-biru">Portal Admin</p>
+            <p class="font-label text-label-sm uppercase tracking-[0.12em] text-navy-gelap">Portal Admin</p>
             <h1 class="mt-3 font-title text-headline-lg-mobile text-navy-gelap sm:text-headline-lg">Masuk</h1>
             <p class="mt-3 text-body-md text-light-on-surface-variant">
                 Gunakan akun admin atau editor untuk mengelola konten portal.
@@ -30,7 +30,7 @@
                         required
                         autofocus
                         autocomplete="username"
-                        class="mt-2 min-h-11 w-full rounded-md border border-light-outline bg-putih px-4 py-2 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-biru focus:outline-none focus:ring-2 focus:ring-cyan-terang"
+                        class="mt-2 min-h-11 w-full rounded-md border border-light-outline bg-light-surface-container-lowest px-4 py-2 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-navy-gelap focus:outline-none focus:ring-2 focus:ring-cyan-terang"
                         placeholder="nama@fakultas-teknik.ac.id"
                     >
                 </div>
@@ -43,7 +43,7 @@
                         type="password"
                         required
                         autocomplete="current-password"
-                        class="mt-2 min-h-11 w-full rounded-md border border-light-outline bg-putih px-4 py-2 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-biru focus:outline-none focus:ring-2 focus:ring-cyan-terang"
+                        class="mt-2 min-h-11 w-full rounded-md border border-light-outline bg-light-surface-container-lowest px-4 py-2 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-navy-gelap focus:outline-none focus:ring-2 focus:ring-cyan-terang"
                         placeholder="Masukkan kata sandi"
                     >
                 </div>
@@ -54,14 +54,14 @@
                         name="remember"
                         value="1"
                         @checked(old('remember'))
-                        class="h-4 w-4 rounded border-light-outline text-biru focus:ring-cyan-terang"
+                        class="h-4 w-4 rounded border-light-outline text-navy-gelap focus:ring-cyan-terang"
                     >
                     <span>Ingat saya</span>
                 </label>
 
                 <button
                     type="submit"
-                    class="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-biru px-5 py-2.5 font-label text-label-lg text-putih transition hover:bg-navy-gelap focus:outline-none focus:ring-2 focus:ring-cyan-terang focus:ring-offset-2"
+                    class="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-navy-gelap px-5 py-2.5 font-label text-label-lg text-putih-kebiruan transition hover:bg-navy-gelap focus:outline-none focus:ring-2 focus:ring-cyan-terang focus:ring-offset-2"
                 >
                     Masuk
                 </button>
