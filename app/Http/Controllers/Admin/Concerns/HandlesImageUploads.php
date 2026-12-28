@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Admin\Concerns;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
+use Throwable;
 
 trait HandlesImageUploads
 {
@@ -23,9 +25,32 @@ trait HandlesImageUploads
         $file = $request->file($field);
 
         if ($file !== null) {
-            $newPath = $file->store($directory);
+            $diskName = (string) config('filesystems.default');
+            $context = [
+                'disk' => $diskName,
+                'bucket' => config("filesystems.disks.{$diskName}.bucket"),
+                'directory' => $directory,
+                'extension' => $file->getClientOriginalExtension(),
+                'mime' => $file->getMimeType(),
+                'size' => $file->getSize(),
+            ];
+
+            try {
+                $newPath = $file->store($directory);
+            } catch (Throwable $exception) {
+                Log::error('Gagal mengunggah gambar karena pengecualian penyimpanan.', $context + [
+                    'exception' => $exception::class,
+                    'message' => $exception->getMessage(),
+                ]);
+
+                throw ValidationException::withMessages([
+                    $field => 'Gagal mengunggah gambar. Periksa konfigurasi penyimpanan lalu coba lagi.',
+                ]);
+            }
 
             if (! is_string($newPath) || $newPath === '') {
+                Log::error('Gagal mengunggah gambar: penyimpanan mengembalikan path kosong.', $context);
+
                 throw ValidationException::withMessages([
                     $field => 'Gagal mengunggah gambar. Periksa konfigurasi penyimpanan lalu coba lagi.',
                 ]);
