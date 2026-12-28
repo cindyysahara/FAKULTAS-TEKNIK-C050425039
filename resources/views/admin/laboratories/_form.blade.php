@@ -56,27 +56,7 @@
         @error('description') <p class="mt-2 text-body-sm text-light-error">{{ $message }}</p> @enderror
     </div>
 
-    <div class="md:col-span-2">
-        <label for="image" class="block font-label text-label-md text-navy-gelap">Foto laboratorium</label>
-        <input id="image" name="image" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
-            class="mt-2 block w-full rounded-md border border-light-outline bg-light-surface-container-lowest px-3 py-2 text-body-sm text-light-on-surface file:mr-4 file:rounded file:border-0 file:bg-latar file:px-3 file:py-2 file:font-label file:text-label-sm file:text-navy-gelap">
-        <p class="mt-2 text-body-sm text-light-on-surface-variant">Format JPG, JPEG, PNG, atau WebP. Maksimal 2 MB.</p>
-        @error('image') <p class="mt-2 text-body-sm text-light-error">{{ $message }}</p> @enderror
-
-        @if ($laboratory->image)
-            <div class="mt-4">
-                <p class="mb-2 text-body-sm text-light-on-surface-variant">Foto saat ini:</p>
-                <img src="{{ \Illuminate\Support\Facades\Storage::url($laboratory->image) }}" alt="Foto {{ $laboratory->name }}" class="h-40 w-full max-w-sm rounded-md border border-light-outline-variant object-cover">
-            </div>
-        @endif
-    </div>
+    <x-admin.image-field label="Foto laboratorium" :current="$laboratory->image" :alt="$laboratory->name ? 'Foto '.$laboratory->name : 'Foto laboratorium'" />
 </div>
 
-<div class="mt-8 flex flex-wrap gap-3">
-    <button type="submit" class="inline-flex min-h-11 items-center justify-center rounded-md bg-navy-gelap px-5 py-2.5 font-label text-label-lg text-putih-kebiruan transition hover:bg-navy-gelap focus:outline-none focus:ring-2 focus:ring-cyan-terang">
-        {{ $submitLabel }}
-    </button>
-    <a href="{{ route('admin.laboratories.index') }}" class="inline-flex min-h-11 items-center justify-center rounded-md border border-light-outline px-5 py-2.5 font-label text-label-lg text-navy-gelap transition hover:bg-latar">
-        Batal
-    </a>
-</div>
+<x-admin.form-actions :cancel-url="route('admin.laboratories.index')" :submit-label="$submitLabel" />

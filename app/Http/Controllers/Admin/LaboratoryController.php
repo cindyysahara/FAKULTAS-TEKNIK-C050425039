@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Admin\Concerns\HandlesImageUploads;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreLaboratoryRequest;
 use App\Http\Requests\Admin\UpdateLaboratoryRequest;
@@ -9,10 +10,12 @@ use App\Models\Laboratory;
 use App\Models\StudyProgram;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Arr;
 
 class LaboratoryController extends Controller
 {
+    use HandlesImageUploads;
+
     public function index(): View
     {
         $laboratories = Laboratory::query()
@@ -36,8 +39,8 @@ class LaboratoryController extends Controller
 
     public function store(StoreLaboratoryRequest $request): RedirectResponse
     {
-        $data = $request->validated();
-        $data['image'] = $this->storeImage($request);
+        $data = Arr::except($request->validated(), ['image', 'remove_image']);
+        $data = array_merge($data, $this->handleImageField($request, 'image', 'remove_image', null, 'laboratories'));
 
         Laboratory::query()->create($data);
 
@@ -56,21 +59,10 @@ class LaboratoryController extends Controller
 
     public function update(UpdateLaboratoryRequest $request, Laboratory $laboratory): RedirectResponse
     {
-        $data = $request->validated();
-        $oldImage = $laboratory->image;
-        $newImage = $this->storeImage($request);
-
-        if ($newImage !== null) {
-            $data['image'] = $newImage;
-        } else {
-            unset($data['image']);
-        }
+        $data = Arr::except($request->validated(), ['image', 'remove_image']);
+        $data = array_merge($data, $this->handleImageField($request, 'image', 'remove_image', $laboratory->image, 'laboratories'));
 
         $laboratory->update($data);
-
-        if ($newImage !== null && $oldImage) {
-            Storage::delete($oldImage);
-        }
 
         return redirect()
             ->route('admin.laboratories.index')
@@ -82,23 +74,10 @@ class LaboratoryController extends Controller
         $image = $laboratory->image;
         $laboratory->delete();
 
-        if ($image) {
-            Storage::delete($image);
-        }
+        $this->deleteStoredImage($image);
 
         return redirect()
             ->route('admin.laboratories.index')
             ->with('status', 'Laboratorium berhasil dihapus.');
-    }
-
-    private function storeImage(StoreLaboratoryRequest|UpdateLaboratoryRequest $request): ?string
-    {
-        $file = $request->file('image');
-
-        if ($file === null) {
-            return null;
-        }
-
-        return $file->store('laboratories');
     }
 }

@@ -2,7 +2,7 @@
 
 @section('title', ($title ?? 'Admin') . ' — Portal Fakultas Teknik')
 
-@section('content')
+@section('admin_layout')
     @php
         $isAdmin = auth()->user()?->isAdmin() ?? false;
         $navItems = [

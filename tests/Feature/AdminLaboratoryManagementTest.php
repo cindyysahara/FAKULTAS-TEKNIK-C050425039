@@ -15,6 +15,73 @@ class AdminLaboratoryManagementTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_halaman_admin_laboratorium_menampilkan_navigasi_dan_tombol_tambah(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)
+            ->get(route('admin.laboratories.index'))
+            ->assertOk()
+            ->assertSee('aria-label="Menu admin"', false)
+            ->assertSee('Tambah Laboratorium')
+            ->assertSee(route('admin.laboratories.create'), false)
+            ->assertSee('Keluar');
+    }
+
+    public function test_gagal_unggah_gambar_laboratorium_ditangani_sebagai_validasi(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $program = StudyProgram::factory()->create();
+
+        $fakeDisk = \Mockery::mock(\Illuminate\Contracts\Filesystem\Filesystem::class);
+        $fakeDisk->shouldReceive('putFileAs')->once()->andReturn(false);
+        Storage::shouldReceive('disk')->with(null)->andReturn($fakeDisk);
+
+        $response = $this->from(route('admin.laboratories.create'))
+            ->actingAs($admin)
+            ->post(route('admin.laboratories.store'), [
+                'study_program_id' => $program->id,
+                'name' => 'Lab Gagal Upload',
+                'description' => 'Deskripsi lab.',
+                'location' => 'Gedung A',
+                'head_name' => 'Kepala Lab',
+                'capacity' => 20,
+                'image' => $this->uploadedImage('gagal.jpg'),
+            ]);
+
+        $response->assertRedirect(route('admin.laboratories.create'));
+        $response->assertSessionHasErrors('image');
+        $this->assertDatabaseMissing('laboratories', ['slug' => 'lab-gagal-upload']);
+    }
+
+    public function test_admin_dapat_menghapus_foto_laboratorium_saat_ubah(): void
+    {
+        Storage::fake();
+
+        $admin = User::factory()->admin()->create();
+        $program = StudyProgram::factory()->create();
+        $oldImage = UploadedFile::fake()->create('hapus.jpg', 20, 'image/jpeg')->store('laboratories');
+        $laboratory = Laboratory::factory()->for($program)->create([
+            'name' => 'Lab Hapus Foto',
+            'slug' => 'lab-hapus-foto',
+            'image' => $oldImage,
+        ]);
+
+        $response = $this->actingAs($admin)->put(route('admin.laboratories.update', $laboratory), [
+            'study_program_id' => $program->id,
+            'name' => 'Lab Hapus Foto',
+            'description' => 'Deskripsi tetap.',
+            'location' => 'Gedung B',
+            'head_name' => 'Kepala Lab',
+            'capacity' => 24,
+            'remove_image' => 1,
+        ]);
+
+        $response->assertRedirect(route('admin.laboratories.index'));
+        $this->assertNull($laboratory->refresh()->image);
+        Storage::assertMissing($oldImage);
+    }
+
     public function test_editor_tidak_bisa_mengakses_crud_laboratorium(): void
     {
         $editor = User::factory()->editor()->create();

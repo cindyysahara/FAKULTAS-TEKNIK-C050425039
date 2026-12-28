@@ -42,6 +42,7 @@ class UpdateLaboratoryRequest extends FormRequest
             'head_name' => ['required', 'string', 'max:150'],
             'capacity' => ['required', 'integer', 'min:1'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'remove_image' => ['nullable', 'boolean'],
         ];
     }
 

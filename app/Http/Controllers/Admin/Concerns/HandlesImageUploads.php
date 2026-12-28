@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin\Concerns;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 
 trait HandlesImageUploads
 {
@@ -23,6 +24,12 @@ trait HandlesImageUploads
 
         if ($file !== null) {
             $newPath = $file->store($directory);
+
+            if (! is_string($newPath) || $newPath === '') {
+                throw ValidationException::withMessages([
+                    $field => 'Gagal mengunggah gambar. Periksa konfigurasi penyimpanan lalu coba lagi.',
+                ]);
+            }
 
             if (is_string($currentPath) && $currentPath !== '' && $currentPath !== $newPath) {
                 $this->deleteStoredImage($currentPath);

@@ -15,7 +15,11 @@
         <x-public.navbar />
 
         <main class="flex-1">
-            @yield('content')
+            @hasSection('admin_layout')
+                @yield('admin_layout')
+            @else
+                @yield('content')
+            @endif
         </main>
 
         <x-public.footer />
