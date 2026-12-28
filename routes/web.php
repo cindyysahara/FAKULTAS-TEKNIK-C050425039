@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\LaboratoryController as AdminLaboratoryController;
+use App\Http\Controllers\Admin\LabScheduleController as AdminLabScheduleController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\FacilityController;
@@ -39,4 +41,11 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', function () {
         return view('admin.dashboard');
     })->name('dashboard');
+
+    Route::middleware('role:admin')->group(function () {
+        Route::resource('laboratories', AdminLaboratoryController::class)->except('show');
+        Route::resource('lab-schedules', AdminLabScheduleController::class)
+            ->except('show')
+            ->parameters(['lab-schedules' => 'lab_schedule']);
+    });
 });
