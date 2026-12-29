@@ -34,15 +34,39 @@ Buat proyek, nonaktifkan Data API di pengaturan API. Screenshot dashboard dan st
 ## 11. PostgreSQL dan Storage
 Ambil data koneksi dari tombol Connect (session pooler), set DB_CONNECTION=pgsql, lalu:
     php artisan migrate --seed
-Buat bucket publik, aktifkan S3 access keys, lalu:
-    composer require league/flysystem-aws-s3-v3
-Prompt OpenCode: "Atur disk s3 untuk Supabase Storage dan pindahkan unggahan lama ke bucket."
+Catatan: seeder mewajibkan SEED_ADMIN_PASSWORD dan SEED_EDITOR_PASSWORD diisi di `.env` sebelum perintah di atas dijalankan.
+
+Buat bucket **publik** di Supabase Storage, aktifkan S3 access keys (Storage > Settings > S3 Connection), lalu pastikan `league/flysystem-aws-s3-v3` terpasang (sudah ada di `composer.json`). Contoh konfigurasi `.env` untuk Supabase Storage:
+    FILESYSTEM_DISK=s3
+    AWS_ACCESS_KEY_ID=<access-key-id-dari-supabase>
+    AWS_SECRET_ACCESS_KEY=<secret-access-key-dari-supabase>
+    AWS_DEFAULT_REGION=<region-proyek-contoh-ap-northeast-1>
+    AWS_BUCKET=<nama-bucket-publik>
+    AWS_ENDPOINT=https://<project-ref>.storage.supabase.co/storage/v1/s3
+    AWS_URL=https://<project-ref>.supabase.co/storage/v1/object/public/<nama-bucket>
+    AWS_USE_PATH_STYLE_ENDPOINT=true
+`AWS_ENDPOINT` dipakai untuk API S3 (upload/hapus) sedangkan `AWS_URL` dipakai untuk URL publik gambar di browser — keduanya berbeda dan wajib diisi. `AWS_USE_PATH_STYLE_ENDPOINT` harus `true` untuk Supabase Storage. Jangan jalankan `storage:link` di produksi karena gambar tidak disimpan di filesystem lokal kontainer.
 Bukti: Table Editor, hasil migrate, gambar di bucket.
 
 ## 12. Vercel
-Prompt OpenCode: "Siapkan deploy Laravel ini ke Vercel memakai runtime komunitas vercel-php versi PHP 8.3 atau lebih baru. Sertakan build aset Vite, log ke stderr, session dan cache di database, serta koneksi pooler Supabase."
-Push ke GitHub, import di Vercel, isi Environment Variables (APP_KEY, APP_URL, DB_*, AWS_*), deploy.
-Uji publik, login admin dan editor, CRUD, dan upload gambar.
+Aplikasi memakai `Dockerfile.vercel` (FrankenPHP PHP 8.4 + build Vite) yang dirujuk oleh `vercel.json` dan `APP_TIMEZONE=Asia/Jakarta` sudah diset di image.
+
+Push ke GitHub, import di Vercel (Framework Preset: Other / Container), lalu isi Environment Variables (berlaku untuk Production, dan Preview bila dipakai):
+- `APP_NAME="Portal Fakultas Teknik"`
+- `APP_ENV=production`
+- `APP_DEBUG=false`
+- `APP_KEY=<hasil-php-artisan-key:generate--show>`
+- `APP_URL=https://<nama-proyek>.vercel.app` (HTTPS)
+- `APP_TIMEZONE=Asia/Jakarta`
+- `DB_CONNECTION=pgsql`, `DB_HOST=<host-session-pooler-supabase>`, `DB_PORT=5432`, `DB_DATABASE=postgres`, `DB_USERNAME=<user-pooler>`, `DB_PASSWORD=<password-db>`, `DB_SSLMODE=require`
+- `SESSION_DRIVER=database`, `CACHE_STORE=database`, `QUEUE_CONNECTION=sync`
+- `FILESYSTEM_DISK=s3` dan seluruh variabel `AWS_*` pada bagian 11 (nilai sama persis dengan yang sudah diuji lokal).
+
+Setelah deploy pertama selesai, jalankan migrasi secara manual dari komputer yang mengarah ke database Supabase (Dockerfile sengaja tidak menjalankan migrasi otomatis saat container start):
+    php artisan migrate --force
+Jangan pernah menjalankan `migrate:fresh` pada database online. Jika database online masih kosong dan perlu diisi data awal, isi `SEED_ADMIN_PASSWORD` dan `SEED_EDITOR_PASSWORD` di `.env` lokal (yang mengarah ke Supabase) lalu jalankan `php artisan db:seed --force` dengan hati-hati.
+
+Uji publik, login admin dan editor, CRUD, dan upload gambar (cek gambar tampil di halaman publik dan tersimpan di bucket Supabase).
 
 ## Pengumpulan
 Laporan_UAS_WEB_NAMA_NIM.pdf, video 5–8 menit, link GitHub, URL Vercel. Akun admin uji dikirim terpisah.
