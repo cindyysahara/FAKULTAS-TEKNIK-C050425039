@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use DOMDocument;
+use DOMDocumentFragment;
 use DOMElement;
 use DOMNode;
 use Illuminate\Support\Str;
@@ -124,6 +125,10 @@ class RichText
             if ($cleanChild !== null) {
                 $clean->appendChild($cleanChild);
             }
+        }
+
+        if ($clean instanceof DOMDocumentFragment && ! $clean->hasChildNodes()) {
+            return null;
         }
 
         return $clean;

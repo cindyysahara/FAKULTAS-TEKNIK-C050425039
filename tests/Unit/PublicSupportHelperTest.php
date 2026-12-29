@@ -67,4 +67,21 @@ class PublicSupportHelperTest extends TestCase
 
         $this->assertSame('Halo dunia...', RichText::excerpt('<p>Halo   dunia yang indah sekali</p>', 10));
     }
+
+    public function test_rich_text_tidak_error_pada_tag_void_kosong_dan_fragment_kosong(): void
+    {
+        $dirty = '<p>Atas</p><hr><img src="x.jpg" onerror="alert(1)">'
+            .'<div></div><div><script>alert(1)</script></div><hr>'
+            .'<section><div><p>Paragraf <em>dalam</em> tetap tampil.</p></div></section>'
+            .'<a href="javascript:alert(2)">Teks tautan aman</a>';
+
+        $clean = RichText::toHtml($dirty);
+
+        $this->assertSame(
+            '<p>Atas</p><p>Paragraf <em>dalam</em> tetap tampil.</p>Teks tautan aman',
+            $clean
+        );
+        $this->assertSame('', RichText::toHtml('<img src="x"><div><svg><circle/></svg></div>'));
+        $this->assertSame('', RichText::toHtml('<style>body{display:none}</style>'));
+    }
 }

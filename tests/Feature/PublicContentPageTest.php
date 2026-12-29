@@ -560,6 +560,44 @@ class PublicContentPageTest extends TestCase
             ->assertSee('Fasilitas tidak ditemukan');
     }
 
+    public function test_detail_berita_dan_pengumuman_tetap_200_dengan_tag_html_void_dan_fragment_kosong(): void
+    {
+        $body = '<p>Paragraf pembuka aman.</p><img src="ilustrasi.jpg" onerror="alert(1)"><hr>'
+            .'<div><script>alert("xss")</script></div><div></div>'
+            .'<p>Paragraf penutup tetap tampil.</p>';
+
+        $post = $this->createPost('Berita Dengan Tag Media', '2026-03-05 08:00:00', 'berita-dengan-tag-media', [
+            'body' => $body,
+        ]);
+
+        $announcement = Announcement::factory()->create([
+            'user_id' => $this->author->id,
+            'title' => 'Pengumuman Dengan Tag Media',
+            'slug' => 'pengumuman-dengan-tag-media',
+            'body' => $body,
+            'published_at' => '2026-03-05 08:00:00',
+        ]);
+
+        $expectedCleanBody = '<p>Paragraf pembuka aman.</p><p>Paragraf penutup tetap tampil.</p>';
+        $this->assertSame($expectedCleanBody, \App\Support\RichText::toHtml($body));
+
+        $this->get('/berita/'.$post->slug)
+            ->assertOk()
+            ->assertSee($expectedCleanBody, false)
+            ->assertSee('Paragraf pembuka aman.')
+            ->assertSee('Paragraf penutup tetap tampil.')
+            ->assertDontSee('ilustrasi.jpg', false)
+            ->assertDontSee('onerror', false);
+
+        $this->get('/pengumuman/'.$announcement->slug)
+            ->assertOk()
+            ->assertSee($expectedCleanBody, false)
+            ->assertSee('Paragraf pembuka aman.')
+            ->assertSee('Paragraf penutup tetap tampil.')
+            ->assertDontSee('ilustrasi.jpg', false)
+            ->assertDontSee('onerror', false);
+    }
+
     /**
      * @param array<string, mixed> $overrides
      */
