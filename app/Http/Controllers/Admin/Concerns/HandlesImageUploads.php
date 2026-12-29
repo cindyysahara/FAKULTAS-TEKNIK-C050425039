@@ -29,6 +29,10 @@ trait HandlesImageUploads
             $context = [
                 'disk' => $diskName,
                 'bucket' => config("filesystems.disks.{$diskName}.bucket"),
+                'region' => config("filesystems.disks.{$diskName}.region"),
+                'endpoint' => config("filesystems.disks.{$diskName}.endpoint"),
+                'has_credentials' => ! empty(config("filesystems.disks.{$diskName}.key"))
+                    && ! empty(config("filesystems.disks.{$diskName}.secret")),
                 'directory' => $directory,
                 'extension' => $file->getClientOriginalExtension(),
                 'mime' => $file->getMimeType(),

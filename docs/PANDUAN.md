@@ -60,7 +60,11 @@ Push ke GitHub, import di Vercel (Framework Preset: Other / Container), lalu isi
 - `APP_TIMEZONE=Asia/Jakarta`
 - `DB_CONNECTION=pgsql`, `DB_HOST=<host-session-pooler-supabase>`, `DB_PORT=5432`, `DB_DATABASE=postgres`, `DB_USERNAME=<user-pooler>`, `DB_PASSWORD=<password-db>`, `DB_SSLMODE=require`
 - `SESSION_DRIVER=database`, `CACHE_STORE=database`, `QUEUE_CONNECTION=sync`
-- `FILESYSTEM_DISK=s3` dan seluruh variabel `AWS_*` pada bagian 11 (nilai sama persis dengan yang sudah diuji lokal).
+- `LOG_CHANNEL=stderr` (wajib agar error Laravel tampil di Runtime Logs Vercel, bukan tertulis ke file `storage/logs/laravel.log` di kontainer yang hilang saat redeploy)
+- `FILESYSTEM_DISK=s3` dan variabel `AWS_BUCKET`, `AWS_DEFAULT_REGION`, `AWS_ENDPOINT`, `AWS_URL`, `AWS_USE_PATH_STYLE_ENDPOINT` pada bagian 11 (nilai sama persis dengan yang sudah diuji lokal).
+- Kredensial S3 di Vercel **wajib** memakai nama `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` (dan opsional `S3_DEFAULT_REGION`), bukan `AWS_ACCESS_KEY_ID`/`AWS_SECRET_ACCESS_KEY`. Alasannya: runtime Vercel Functions mengelola dan menimpa `AWS_ACCESS_KEY_ID`/`AWS_SECRET_ACCESS_KEY` di environment proses dengan nilai internal Vercel yang tidak berisi kredensial S3 kita (terdokumentasi di Vercel Docs > Environment Variables > Reserved environment variables), sehingga AWS SDK tidak menerima kredensial dan gagal timeout ke metadata `169.254.169.254`. Aplikasi tetap fallback ke `AWS_ACCESS_KEY_ID`/`AWS_SECRET_ACCESS_KEY` bila `S3_*` tidak diisi, jadi `.env` lokal tetap memakai `AWS_*` seperti bagian 11. Simpan ketiga variabel `S3_*` sebagai **Secret** (atau Config bila ingin mudah dicek ulang).
+
+Perubahan Environment Variables di Vercel tidak berlaku pada container yang sudah berjalan. Setelah mengubah nilai env S3 di dashboard Vercel, jalankan redeploy production (`vercel redeploy <deployment-url> --environment production` atau tombol **Redeploy** di tab Deployments) baru uji upload kembali.
 
 Setelah deploy pertama selesai, jalankan migrasi secara manual dari komputer yang mengarah ke database Supabase (Dockerfile sengaja tidak menjalankan migrasi otomatis saat container start):
     php artisan migrate --force

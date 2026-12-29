@@ -49,9 +49,11 @@ return [
 
         's3' => [
             'driver' => 's3',
-            'key' => env('AWS_ACCESS_KEY_ID'),
-            'secret' => env('AWS_SECRET_ACCESS_KEY'),
-            'region' => env('AWS_DEFAULT_REGION'),
+            // Runtime Vercel Functions mengelola/menimpa AWS_ACCESS_KEY_ID dan AWS_SECRET_ACCESS_KEY,
+            // jadi di Vercel kredensial S3 dibaca dari S3_ACCESS_KEY_ID / S3_SECRET_ACCESS_KEY lebih dulu.
+            'key' => env('S3_ACCESS_KEY_ID') ?: env('AWS_ACCESS_KEY_ID'),
+            'secret' => env('S3_SECRET_ACCESS_KEY') ?: env('AWS_SECRET_ACCESS_KEY'),
+            'region' => env('S3_DEFAULT_REGION') ?: env('AWS_DEFAULT_REGION'),
             'bucket' => env('AWS_BUCKET'),
             'url' => env('AWS_URL'),
             'endpoint' => env('AWS_ENDPOINT'),
