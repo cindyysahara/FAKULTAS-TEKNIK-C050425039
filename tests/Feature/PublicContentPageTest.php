@@ -598,6 +598,41 @@ class PublicContentPageTest extends TestCase
             ->assertDontSee('onerror', false);
     }
 
+    public function test_jadwal_mendatang_dan_jadwal_terbit_menggunakan_zona_waktu_wib(): void
+    {
+        $this->assertSame('Asia/Jakarta', config('app.timezone'));
+
+        // Pukul 01.00 WIB tanggal 30 Desember = pukul 18.00 UTC tanggal 29 Desember.
+        \Illuminate\Support\Carbon::setTestNow(\Illuminate\Support\Carbon::parse('2026-12-29 18:00:00', 'UTC'));
+
+        try {
+            $lab = Laboratory::factory()->create();
+            LabSchedule::factory()->for($lab)->create([
+                'date' => '2026-12-29',
+                'start_time' => '08:00:00',
+                'end_time' => '10:00:00',
+                'status' => LabSchedule::STATUS_TERJADWAL,
+            ]);
+            $todaySchedule = LabSchedule::factory()->for($lab)->create([
+                'date' => '2026-12-30',
+                'start_time' => '08:00:00',
+                'end_time' => '10:00:00',
+                'status' => LabSchedule::STATUS_TERJADWAL,
+            ]);
+
+            $upcomingIds = LabSchedule::upcoming()->pluck('id');
+            $this->assertTrue($upcomingIds->contains($todaySchedule->id), 'Jadwal hari ini (30 Des WIB) harus dihitung sebagai jadwal mendatang.');
+
+            $this->createPost('Berita Terbit Pagi WIB', '2026-12-30 00:30:00', 'berita-terbit-pagi-wib');
+            $this->assertTrue(
+                Post::published()->where('slug', 'berita-terbit-pagi-wib')->exists(),
+                'Berita terjadwal 00.30 WIB harus sudah tayang pukul 01.00 WIB, bukan menunggu UTC.'
+            );
+        } finally {
+            \Illuminate\Support\Carbon::setTestNow();
+        }
+    }
+
     /**
      * @param array<string, mixed> $overrides
      */
