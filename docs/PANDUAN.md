@@ -17,8 +17,8 @@ Bukti: daftar proyek dan isi design/.
 ## 7. OpenCode dan Laravel (perlu PHP 8.3+, Composer, Node.js, MySQL)
     npm install -g opencode-ai
     opencode --version
-    composer create-project laravel/laravel:^13.0 portal-ft
-    cd portal-ft
+    composer create-project laravel/laravel:^13.0 fakultas-teknik
+    cd fakultas teknik
     git init
 Salin AGENTS.md, docs/, dan design/ ke portal-ft. Atur DB_CONNECTION=mysql di .env, lalu:
     php artisan migrate
